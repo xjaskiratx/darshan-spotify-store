@@ -347,6 +347,79 @@
 
     {% render 'drshn-whatsapp' %}
 
+    <script>
+      (function () {
+        // Skeleton handoff for product card images
+        function wireSkeletons() {
+          const imgs = document.querySelectorAll('.card__media .media img');
+          imgs.forEach((img) => {
+            const box = img.closest('.media');
+            if (img.complete && img.naturalWidth > 0) {
+              img.classList.add('is-loaded');
+              box?.classList.remove('is-loading');
+            } else {
+              box?.classList.add('is-loading');
+              img.addEventListener('load', () => {
+                img.classList.add('is-loaded');
+                box?.classList.remove('is-loading');
+              }, { once: true });
+              img.addEventListener('error', () => {
+                img.classList.add('is-loaded');
+                box?.classList.remove('is-loading');
+              }, { once: true });
+            }
+          });
+        }
+
+        // Pronounced slide-and-fade scroll reveal
+        function wireReveals() {
+          const targets = Array.from(
+            document.querySelectorAll('main .shopify-section:not(:first-child)')
+          );
+          if (!targets.length) return;
+
+          targets.forEach((el) => el.classList.add('drshn-reveal'));
+
+          if (!('IntersectionObserver' in window)) {
+            targets.forEach((el) => el.classList.add('is-revealed'));
+            return;
+          }
+
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-revealed');
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+          );
+
+          targets.forEach((el) => io.observe(el));
+
+          // Safety fallback so nothing ever stays hidden
+          setTimeout(() => {
+            targets.forEach((el) => {
+              const rect = el.getBoundingClientRect();
+              if (rect.top < window.innerHeight + 60) el.classList.add('is-revealed');
+            });
+          }, 900);
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', () => {
+            wireSkeletons();
+            wireReveals();
+          });
+        } else {
+          wireSkeletons();
+          wireReveals();
+        }
+      })();
+    </script>
+
     <ul hidden>
       <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
       <li id="a11y-new-window-message">{{ 'accessibility.link_messages.new_window' | t }}</li>

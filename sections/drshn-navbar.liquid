@@ -1,12 +1,23 @@
 {%- style -%}
-  .drshn-nav-wrap {
+  .shopify-section.section-header {
     position: sticky;
     top: 0;
     z-index: 50;
+  }
+
+  .drshn-nav-wrap {
+    position: relative;
     background-color: rgba(252, 249, 254, 0.96);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(185, 141, 67, 0.35);
     box-shadow: 0 4px 20px rgba(62, 21, 79, 0.06);
+    transform: translateY(0);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .drshn-nav-wrap.is-hidden {
+    transform: translateY(-100%);
   }
 
   .drshn-nav {
@@ -406,12 +417,35 @@
     if (!wrap) return;
     const toggle = wrap.querySelector('[data-nav-toggle]');
     const drawer = wrap.querySelector('[data-nav-drawer]');
-    if (!toggle || !drawer) return;
 
-    toggle.addEventListener('click', () => {
-      const open = drawer.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+    if (toggle && drawer) {
+      toggle.addEventListener('click', () => {
+        const open = drawer.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
+    // Slide navbar out on scroll down, back in on scroll up
+    let lastY = window.scrollY || 0;
+    let ticking = false;
+
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const currentY = window.scrollY || 0;
+        const menuOpen = drawer && drawer.classList.contains('is-open');
+
+        if (!menuOpen && currentY > 90 && currentY > lastY + 4) {
+          wrap.classList.add('is-hidden');
+        } else if (currentY < lastY - 4 || currentY <= 90) {
+          wrap.classList.remove('is-hidden');
+        }
+
+        lastY = currentY;
+        ticking = false;
+      });
+    }, { passive: true });
   })();
 </script>
 

@@ -362,12 +362,28 @@ button[type="submit"]:not(.drshn-icon-btn):not(.drawer__close) {
 }
 
 /* =========================================================
-   CAROUSEL EDGE MASKING & EQUAL-HEIGHT PRODUCT CARDS
+   CAROUSEL EDGE MASKING (~half card fade) & EQUAL-HEIGHT CARDS
    ========================================================= */
 .collection slider-component .slider--desktop,
 .collection slider-component .slider--tablet {
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10vw, #000 calc(100% - 10vw), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 10vw, #000 calc(100% - 10vw), transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.15) 3vw,
+    #000 clamp(9rem, 11vw, 16rem),
+    #000 calc(100% - clamp(9rem, 11vw, 16rem)),
+    rgba(0, 0, 0, 0.15) calc(100% - 3vw),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.15) 3vw,
+    #000 clamp(9rem, 11vw, 16rem),
+    #000 calc(100% - clamp(9rem, 11vw, 16rem)),
+    rgba(0, 0, 0, 0.15) calc(100% - 3vw),
+    transparent 100%
+  );
 }
 
 .collection .product-grid {
@@ -437,6 +453,69 @@ button[type="submit"]:not(.drshn-icon-btn):not(.drawer__close) {
 .shopify-section > .color-scheme-2 .collection,
 .shopify-section > .color-scheme-1 .collection {
   background: transparent !important;
+}
+
+/* =========================================================
+   SKELETON IMAGE HANDOFF
+   ========================================================= */
+@keyframes drshn-skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.card__media .media,
+.drshn-cat-card__media,
+.drshn-occ-card,
+.drshn-spot-card,
+.drshn-reel-card {
+  background-color: #EFE5F5;
+}
+
+.card__media .media.is-loading,
+.drshn-skel-loading {
+  background-image: linear-gradient(90deg, #EFE5F5 20%, #FAF6FC 50%, #EFE5F5 80%);
+  background-size: 220% 100%;
+  animation: drshn-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+
+.card__media .media img {
+  opacity: 0;
+  transition: opacity 450ms ease, transform 200ms ease;
+}
+
+.card__media .media img.is-loaded {
+  opacity: 1;
+}
+
+/* =========================================================
+   SCROLL SLIDE & FADE REVEAL (PRONOUNCED)
+   ========================================================= */
+.drshn-reveal {
+  opacity: 0;
+  transform: translateY(44px);
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.drshn-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drshn-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .card__media .media img {
+    opacity: 1 !important;
+  }
 }
 
 /* Smooth horizontal carousels */

@@ -87,9 +87,9 @@
   #drshn-hero-{{ section.id }} .drshn-hero__heading {
     font-family: var(--font-heading-family);
     font-size: clamp(3.4rem, 5.8vw, 5.8rem);
-    line-height: 1.08;
-    margin: 0 0 1.6rem;
-    color: #FFFFFF;
+    line-height: 1.24;
+    padding-bottom: 0.16em;
+    margin: 0 0 1.4rem;
     font-weight: 500;
   }
 
@@ -237,9 +237,6 @@
 
         <div class="drshn-hero__inner">
           <div class="drshn-hero__content{% if block.settings.alignment == 'center' %} drshn-hero__content--center{% endif %}">
-            {%- if block.settings.badge != blank -%}
-              <span class="drshn-hero__badge">{{ block.settings.badge | escape }}</span>
-            {%- endif -%}
             {%- if block.settings.heading != blank -%}
               <h1 class="drshn-hero__heading">{{ block.settings.heading | escape }}</h1>
             {%- endif -%}

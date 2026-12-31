@@ -1,5 +1,5 @@
 /* =========================================================
-   DRSHN — Custom Storefront Styles (Purple, Pastel & Gold)
+   DRSHN: Custom Storefront Styles (Purple, Pastel & Gold)
    Inspired by Soch, Kalki, Biba editorial ethnic aesthetic
    ========================================================= */
 
@@ -72,6 +72,9 @@
   -webkit-text-fill-color: transparent;
   color: transparent;
   animation: drshn-gold-sweep 8.5s ease-in-out infinite;
+  line-height: 1.28;
+  padding-bottom: 0.14em;
+  display: block;
 }
 
 /* Brighter champagne gold for dark purple banners / hero / footer */
@@ -95,6 +98,8 @@
   -webkit-text-fill-color: transparent;
   color: transparent;
   animation: drshn-gold-sweep 9.5s ease-in-out infinite;
+  line-height: 1.26;
+  padding-bottom: 0.14em;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -249,7 +254,7 @@ button[type="submit"]:not(.drshn-icon-btn):not(.drawer__close) {
   border-color: var(--drshn-purple-dark);
 }
 
-/* Global card / product image hover — smooth scale(1.05), zero slide */
+/* Global card / product image hover: smooth scale(1.05), zero slide */
 .card-wrapper,
 .card-wrapper .card,
 .card-wrapper .card__inner {

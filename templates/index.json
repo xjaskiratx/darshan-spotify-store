@@ -97,9 +97,9 @@
         "st_mats"
       ],
       "settings": {
-        "bg_color": "#FCF9FE",
-        "padding_top": 20,
-        "padding_bottom": 16
+        "bg_color": "#F3EBF8",
+        "padding_top": 12,
+        "padding_bottom": 12
       }
     },
     "drshn_hero_carousel": {
@@ -206,7 +206,7 @@
       "settings": {
         "eyebrow": "Curated Departments",
         "heading": "Shop by Category",
-        "subtitle": "Explore our three signature worlds — Women, Men, and Home & Living — crafted with DRSHN's signature grace.",
+        "subtitle": "Explore our three signature worlds (Women, Men, and Home & Living), crafted with DRSHN's signature grace.",
         "bg_color": "#FCF9FE",
         "padding_top": 64,
         "padding_bottom": 64

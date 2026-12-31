@@ -73,9 +73,9 @@
   #drshn-spot-{{ section.id }} .drshn-spot-card__title {
     font-family: var(--font-heading-family);
     font-size: clamp(2.6rem, 3vw, 3.4rem);
-    line-height: 1.12;
+    line-height: 1.24;
+    padding-bottom: 0.14em;
     margin: 0 0 1rem;
-    color: #FFFFFF;
     font-weight: 500;
   }
 
@@ -119,9 +119,6 @@
         {%- endif -%}
         <div class="drshn-spot-card__scrim" aria-hidden="true"></div>
         <div class="drshn-spot-card__body">
-          {%- if block.settings.tag != blank -%}
-            <span class="drshn-spot-card__tag">{{ block.settings.tag | escape }}</span>
-          {%- endif -%}
           <h3 class="drshn-spot-card__title">{{ block.settings.title | escape }}</h3>
           {%- if block.settings.text != blank -%}
             <p class="drshn-spot-card__text">{{ block.settings.text | escape }}</p>

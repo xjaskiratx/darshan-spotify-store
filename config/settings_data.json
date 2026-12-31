@@ -61,8 +61,8 @@
           }
         }
       },
-      "type_header_font": "cormorant_garamond_n5",
-      "heading_scale": 110,
+      "type_header_font": "prata_n4",
+      "heading_scale": 105,
       "type_body_font": "jost_n4",
       "body_scale": 100,
       "page_width": 1300,

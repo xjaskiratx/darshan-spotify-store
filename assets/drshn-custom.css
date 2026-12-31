@@ -182,22 +182,31 @@ button[type="submit"]:not(.drshn-icon-btn):not(.drawer__close) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.8rem;
-  padding: 1.35rem 3.2rem;
-  font-size: 1.5rem;
-  letter-spacing: 0.09em;
+  gap: 0.7rem;
+  padding: 0.95rem 2.2rem;
+  font-size: 1.38rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
-  box-shadow: 0 3px 10px rgba(62, 21, 79, 0.15);
+  box-shadow: 0 3px 10px rgba(62, 21, 79, 0.14);
 }
 
 .button {
-  font-size: 1.5rem !important;
+  font-size: 1.38rem !important;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+  min-height: 4.2rem !important;
+  padding: 0.8rem 1.8rem !important;
+}
+
+.drshn-cart-icon-inline {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.55rem;
+  vertical-align: middle;
 }
 
 .drshn-btn:hover,
@@ -350,6 +359,58 @@ button[type="submit"]:not(.drshn-icon-btn):not(.drawer__close) {
   .drshn-whatsapp-fab__label {
     display: none;
   }
+}
+
+/* =========================================================
+   CAROUSEL EDGE MASKING & EQUAL-HEIGHT PRODUCT CARDS
+   ========================================================= */
+.collection slider-component .slider--desktop,
+.collection slider-component .slider--tablet {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.collection .product-grid {
+  align-items: stretch;
+}
+
+.collection .product-grid .grid__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.collection .card-wrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.collection .card-wrapper .card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.collection .card-wrapper .card__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.collection .card-wrapper .card__information {
+  flex: 1 1 auto;
+}
+
+.collection .card-wrapper .card__heading {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.8em;
+}
+
+.collection .card-wrapper .quick-add {
+  margin-top: auto;
 }
 
 /* Smooth horizontal carousels */

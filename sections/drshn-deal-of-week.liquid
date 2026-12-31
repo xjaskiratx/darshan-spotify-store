@@ -18,7 +18,7 @@
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
     gap: 4.8rem;
-    align-items: center;
+    align-items: flex-start;
   }
 
   #drshn-deal-{{ section.id }} .drshn-deal__media {
@@ -204,8 +204,7 @@
     </div>
 
     <div class="drshn-deal__content">
-      <span class="drshn-eyebrow">{{ section.settings.eyebrow | escape }}</span>
-      <h2 class="drshn-deal__title">{{ section.settings.heading | escape }}</h2>
+      <h2 class="drshn-deal__title" style="margin-top:0;">{{ section.settings.heading | escape }}</h2>
       <p class="drshn-deal__desc">{{ section.settings.description | escape }}</p>
 
       {%- if section.settings.product != blank -%}

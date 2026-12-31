@@ -1,0 +1,208 @@
+{%- style -%}
+  #drshn-stories-{{ section.id }} {
+    padding: {{ section.settings.padding_top }}px 2rem {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.bg_color }};
+    border-bottom: 1px solid rgba(78, 31, 97, 0.08);
+  }
+
+  #drshn-stories-{{ section.id }} .drshn-stories__inner {
+    max-width: var(--page-width);
+    margin: 0 auto;
+  }
+
+  #drshn-stories-{{ section.id }} .drshn-stories__row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2.6rem;
+    overflow-x: auto;
+    padding: 0.8rem 0.6rem 1.2rem;
+    scroll-snap-type: x mandatory;
+  }
+
+  #drshn-stories-{{ section.id }} .drshn-story {
+    flex: 0 0 auto;
+    width: 9.8rem;
+    text-align: center;
+    text-decoration: none;
+    color: #26172B;
+    scroll-snap-align: start;
+    transform: scale(1);
+    transition: transform 200ms ease, color 200ms ease;
+  }
+
+  #drshn-stories-{{ section.id }} .drshn-story:hover {
+    transform: scale(1.05);
+    transition: transform 300ms ease, color 220ms ease;
+    color: #371346;
+  }
+
+  #drshn-stories-{{ section.id }} .drshn-story__ring {
+    width: 8.6rem;
+    height: 8.6rem;
+    margin: 0 auto 0.9rem;
+    padding: 3px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4E1F61, #B9935A, #D3B0CE);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #drshn-stories-{{ section.id }} .drshn-story__circle {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2.5px solid #FCF9FE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-family: var(--font-heading-family);
+    font-size: 2.2rem;
+    font-weight: 500;
+  }
+
+  #drshn-stories-{{ section.id }} .drshn-story__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #drshn-stories-{{ section.id }} .drshn-story__label {
+    display: block;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  @media screen and (max-width: 989px) {
+    #drshn-stories-{{ section.id }} .drshn-stories__row {
+      justify-content: flex-start;
+      gap: 1.8rem;
+    }
+
+    #drshn-stories-{{ section.id }} .drshn-story {
+      width: 8.2rem;
+    }
+
+    #drshn-stories-{{ section.id }} .drshn-story__ring {
+      width: 7.2rem;
+      height: 7.2rem;
+    }
+  }
+{%- endstyle -%}
+
+<section id="drshn-stories-{{ section.id }}" aria-label="Quick category links">
+  <div class="drshn-stories__inner">
+    <div class="drshn-stories__row drshn-scroll-row">
+      {%- for block in section.blocks -%}
+        <a
+          href="{{ block.settings.link | default: routes.collections_url }}"
+          class="drshn-story"
+          {{ block.shopify_attributes }}
+        >
+          <div class="drshn-story__ring">
+            <div
+              class="drshn-story__circle"
+              style="background: {{ block.settings.fallback_gradient | default: 'linear-gradient(135deg, #4E1F61, #9E68A6)' }};"
+            >
+              {%- if block.settings.image != blank -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 220
+                  | image_tag:
+                    class: 'drshn-story__img',
+                    loading: 'lazy',
+                    alt: block.settings.label
+                }}
+              {%- else -%}
+                <span aria-hidden="true">{{ block.settings.monogram | default: block.settings.label | slice: 0, 1 }}</span>
+              {%- endif -%}
+            </div>
+          </div>
+          <span class="drshn-story__label">{{ block.settings.label | escape }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "DRSHN Story Bubbles",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#FCF9FE"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 16
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Category bubble",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Thumbnail image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Category label",
+          "default": "Sarees"
+        },
+        {
+          "type": "text",
+          "id": "monogram",
+          "label": "Fallback letter",
+          "default": "S"
+        },
+        {
+          "type": "text",
+          "id": "fallback_gradient",
+          "label": "Fallback gradient",
+          "default": "linear-gradient(135deg, #4E1F61, #9E68A6)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DRSHN Story Bubbles"
+    }
+  ]
+}
+{% endschema %}

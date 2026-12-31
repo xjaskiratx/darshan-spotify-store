@@ -20,6 +20,14 @@
     padding: 2.4rem 2rem;
     text-align: center;
     box-shadow: 0 8px 22px rgba(62, 21, 79, 0.04);
+    transform: scale(1);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  #drshn-policies-{{ section.id }} .drshn-policy-card:hover {
+    transform: scale(1.05);
+    transition: transform 300ms ease, box-shadow 250ms ease;
+    box-shadow: 0 14px 30px rgba(62, 21, 79, 0.12);
   }
 
   #drshn-policies-{{ section.id }} .drshn-policy-card__icon {

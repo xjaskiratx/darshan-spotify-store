@@ -28,12 +28,14 @@
     box-shadow: 0 10px 30px rgba(62, 21, 79, 0.06);
     display: flex;
     flex-direction: column;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transform: scale(1);
+    transition: transform 200ms ease, box-shadow 200ms ease;
   }
 
   #drshn-cats-{{ section.id }} .drshn-cat-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 36px rgba(62, 21, 79, 0.12);
+    transform: scale(1.05);
+    transition: transform 300ms ease, box-shadow 250ms ease;
+    box-shadow: 0 16px 36px rgba(62, 21, 79, 0.14);
   }
 
   #drshn-cats-{{ section.id }} .drshn-cat-card__media {
@@ -115,12 +117,15 @@
     font-weight: 500;
     text-decoration: none;
     border: 1px solid rgba(78, 31, 97, 0.12);
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transform: scale(1);
+    transition: transform 200ms ease, background-color 200ms ease, color 200ms ease;
   }
 
   #drshn-cats-{{ section.id }} .drshn-cat-chip:hover {
-    background-color: #4E1F61;
+    background-color: #371346;
     color: #FFFFFF;
+    transform: scale(1.05);
+    transition: transform 300ms ease, background-color 220ms ease, color 220ms ease;
   }
 
   #drshn-cats-{{ section.id }} .drshn-cat-card__link {

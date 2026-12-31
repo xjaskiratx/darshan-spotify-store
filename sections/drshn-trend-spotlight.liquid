@@ -1,0 +1,229 @@
+{%- style -%}
+  #drshn-spot-{{ section.id }} {
+    padding: {{ section.settings.padding_top }}px 2.4rem {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.bg_color }};
+  }
+
+  #drshn-spot-{{ section.id }} .drshn-spot__inner {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.4rem;
+  }
+
+  #drshn-spot-{{ section.id }} .drshn-spot-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    min-height: 36rem;
+    padding: 3.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #FFFFFF;
+    text-decoration: none;
+    box-shadow: 0 14px 32px rgba(62, 21, 79, 0.12);
+    transform: scale(1);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  #drshn-spot-{{ section.id }} .drshn-spot-card:hover {
+    transform: scale(1.05);
+    transition: transform 300ms ease, box-shadow 250ms ease;
+    box-shadow: 0 20px 42px rgba(62, 21, 79, 0.22);
+  }
+
+  #drshn-spot-{{ section.id }} .drshn-spot-card__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  #drshn-spot-{{ section.id }} .drshn-spot-card__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(44, 15, 58, 0.14) 15%, rgba(44, 15, 58, 0.86) 100%);
+    z-index: 1;
+  }
+
+  #drshn-spot-{{ section.id }} .drshn-spot-card__body {
+    position: relative;
+    z-index: 2;
+    max-width: 44rem;
+  }
+
+  #drshn-spot-{{ section.id }} .drshn-spot-card__tag {
+    display: inline-block;
+    padding: 0.45rem 1.2rem;
+    border-radius: 99px;
+    background: rgba(243, 220, 232, 0.2);
+    border: 1px solid rgba(243, 220, 232, 0.5);
+    color: #F8ECF2;
+    font-size: 1.1rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+  }
+
+  #drshn-spot-{{ section.id }} .drshn-spot-card__title {
+    font-family: var(--font-heading-family);
+    font-size: clamp(2.6rem, 3vw, 3.4rem);
+    line-height: 1.12;
+    margin: 0 0 1rem;
+    color: #FFFFFF;
+    font-weight: 500;
+  }
+
+  #drshn-spot-{{ section.id }} .drshn-spot-card__text {
+    font-size: 1.45rem;
+    line-height: 1.55;
+    color: rgba(250, 245, 252, 0.9);
+    margin: 0 0 2rem;
+  }
+
+  @media screen and (max-width: 989px) {
+    #drshn-spot-{{ section.id }} .drshn-spot__inner {
+      grid-template-columns: 1fr;
+    }
+
+    #drshn-spot-{{ section.id }} .drshn-spot-card {
+      min-height: 29rem;
+      padding: 2.6rem;
+    }
+  }
+{%- endstyle -%}
+
+<section id="drshn-spot-{{ section.id }}" aria-label="Trend spotlights">
+  <div class="drshn-spot__inner">
+    {%- for block in section.blocks -%}
+      <div
+        class="drshn-spot-card"
+        style="background: {{ block.settings.fallback_gradient | default: 'linear-gradient(135deg, #3E154F 0%, #8E569E 100%)' }};"
+        {{ block.shopify_attributes }}
+      >
+        {%- if block.settings.image != blank -%}
+          {{
+            block.settings.image
+            | image_url: width: 1000
+            | image_tag:
+              class: 'drshn-spot-card__img',
+              loading: 'lazy',
+              widths: '500, 800, 1000',
+              alt: block.settings.title
+          }}
+        {%- endif -%}
+        <div class="drshn-spot-card__scrim" aria-hidden="true"></div>
+        <div class="drshn-spot-card__body">
+          {%- if block.settings.tag != blank -%}
+            <span class="drshn-spot-card__tag">{{ block.settings.tag | escape }}</span>
+          {%- endif -%}
+          <h3 class="drshn-spot-card__title">{{ block.settings.title | escape }}</h3>
+          {%- if block.settings.text != blank -%}
+            <p class="drshn-spot-card__text">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+          <a
+            href="{{ block.settings.button_link | default: routes.collections_url }}"
+            class="drshn-btn drshn-btn--pastel"
+          >
+            {{ block.settings.button_label | default: 'Explore Edit' }}
+          </a>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "DRSHN Trend Spotlight",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#FCF9FE"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 24,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 24,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spotlight",
+      "name": "Spotlight banner",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Top pill tag",
+          "default": "Trend Story"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Pastel Elegance Edit"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Short description",
+          "default": "Airy lavender, blush rose & soft lilac silhouettes crafted for daytime celebrations."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Shop Pastels"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "text",
+          "id": "fallback_gradient",
+          "label": "Fallback gradient",
+          "default": "linear-gradient(135deg, #4E1F61 0%, #9E68A6 100%)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DRSHN Trend Spotlight"
+    }
+  ]
+}
+{% endschema %}

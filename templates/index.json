@@ -1,5 +1,107 @@
 {
   "sections": {
+    "drshn_story_bubbles": {
+      "type": "drshn-story-bubbles",
+      "blocks": {
+        "st_sarees": {
+          "type": "story",
+          "settings": {
+            "label": "Sarees",
+            "monogram": "S",
+            "fallback_gradient": "linear-gradient(135deg, #4E1F61, #9E68A6)",
+            "link": "/collections/sarees"
+          }
+        },
+        "st_kurti": {
+          "type": "story",
+          "settings": {
+            "label": "Kurti Sets",
+            "monogram": "K",
+            "fallback_gradient": "linear-gradient(135deg, #6B2D82, #C89EC4)",
+            "link": "/collections/kurti-sets"
+          }
+        },
+        "st_coord": {
+          "type": "story",
+          "settings": {
+            "label": "Co-ord Sets",
+            "monogram": "C",
+            "fallback_gradient": "linear-gradient(135deg, #8E569E, #E6C1D6)",
+            "link": "/collections/co-ord-sets"
+          }
+        },
+        "st_wethnic": {
+          "type": "story",
+          "settings": {
+            "label": "Women's Ethnic",
+            "monogram": "W",
+            "fallback_gradient": "linear-gradient(135deg, #3E154F, #7C3C91)",
+            "link": "/collections/womens-ethnic"
+          }
+        },
+        "st_kurta": {
+          "type": "story",
+          "settings": {
+            "label": "Men's Kurta",
+            "monogram": "M",
+            "fallback_gradient": "linear-gradient(135deg, #2A0F36, #58286B)",
+            "link": "/collections/kurta"
+          }
+        },
+        "st_modi": {
+          "type": "story",
+          "settings": {
+            "label": "Modi Jackets",
+            "monogram": "J",
+            "fallback_gradient": "linear-gradient(135deg, #3B184B, #75468A)",
+            "link": "/collections/modi-jackets"
+          }
+        },
+        "st_bedsheets": {
+          "type": "story",
+          "settings": {
+            "label": "Bed Sheets",
+            "monogram": "B",
+            "fallback_gradient": "linear-gradient(135deg, #6B3C7A, #C9A9C8)",
+            "link": "/collections/bed-sheets"
+          }
+        },
+        "st_blankets": {
+          "type": "story",
+          "settings": {
+            "label": "Comforters",
+            "monogram": "H",
+            "fallback_gradient": "linear-gradient(135deg, #7C4487, #DFB5CB)",
+            "link": "/collections/blankets-comforters"
+          }
+        },
+        "st_mats": {
+          "type": "story",
+          "settings": {
+            "label": "Door Mats",
+            "monogram": "D",
+            "fallback_gradient": "linear-gradient(135deg, #522068, #A87AA8)",
+            "link": "/collections/door-mats-runners"
+          }
+        }
+      },
+      "block_order": [
+        "st_sarees",
+        "st_kurti",
+        "st_coord",
+        "st_wethnic",
+        "st_kurta",
+        "st_modi",
+        "st_bedsheets",
+        "st_blankets",
+        "st_mats"
+      ],
+      "settings": {
+        "bg_color": "#FCF9FE",
+        "padding_top": 18,
+        "padding_bottom": 16
+      }
+    },
     "drshn_hero_carousel": {
       "type": "drshn-hero-carousel",
       "blocks": {
@@ -126,6 +228,101 @@
         "policy_note": "Prepaid orders only via Razorpay · No returns or exchanges.",
         "padding_top": 64,
         "padding_bottom": 64
+      }
+    },
+    "drshn_occasions": {
+      "type": "drshn-occasions",
+      "blocks": {
+        "occ_festive": {
+          "type": "occasion",
+          "settings": {
+            "kicker": "Wedding Edit",
+            "title": "Festive & Wedding",
+            "cta_label": "Shop Festive",
+            "fallback_gradient": "linear-gradient(155deg, #3E154F 0%, #8E569E 100%)",
+            "link": "/collections/women"
+          }
+        },
+        "occ_everyday": {
+          "type": "occasion",
+          "settings": {
+            "kicker": "Effortless Style",
+            "title": "Everyday Grace",
+            "cta_label": "Shop Kurtis",
+            "fallback_gradient": "linear-gradient(155deg, #6B2D82 0%, #C89EC4 100%)",
+            "link": "/collections/kurti-sets"
+          }
+        },
+        "occ_men": {
+          "type": "occasion",
+          "settings": {
+            "kicker": "Heritage Tailoring",
+            "title": "Royal Men's Edit",
+            "cta_label": "Shop Men",
+            "fallback_gradient": "linear-gradient(155deg, #280E34 0%, #5B2E70 100%)",
+            "link": "/collections/men"
+          }
+        },
+        "occ_home": {
+          "type": "occasion",
+          "settings": {
+            "kicker": "Serene Spaces",
+            "title": "Home Refresh",
+            "cta_label": "Shop Home",
+            "fallback_gradient": "linear-gradient(155deg, #5C2970 0%, #D3B0CE 100%)",
+            "link": "/collections/home-and-living"
+          }
+        }
+      },
+      "block_order": [
+        "occ_festive",
+        "occ_everyday",
+        "occ_men",
+        "occ_home"
+      ],
+      "settings": {
+        "eyebrow": "Dressed for Every Moment",
+        "heading": "Shop by Occasion",
+        "subtitle": "Inspired edits curated for weddings, festivities, everyday elegance, and serene pastel homes.",
+        "bg_color": "#F3EBF8",
+        "padding_top": 60,
+        "padding_bottom": 64
+      }
+    },
+    "drshn_trend_spotlight": {
+      "type": "drshn-trend-spotlight",
+      "blocks": {
+        "spot_pastel": {
+          "type": "spotlight",
+          "settings": {
+            "tag": "Trend Story",
+            "title": "Pastel Elegance Edit",
+            "text": "Airy lavender, blush rose & soft lilac silhouettes crafted for daytime celebrations.",
+            "button_label": "Shop Pastels",
+            "button_link": "/collections/co-ord-sets",
+            "fallback_gradient": "linear-gradient(135deg, #6B2D82 0%, #C89EC4 100%)"
+          }
+        },
+        "spot_purple": {
+          "type": "spotlight",
+          "settings": {
+            "tag": "Signature Hues",
+            "title": "Royal Purple Festive",
+            "text": "Rich plum sarees, embroidered kurtas & structured Modi jackets made for evening glamour.",
+            "button_label": "Explore Royal Edit",
+            "button_link": "/collections/sarees",
+            "fallback_gradient": "linear-gradient(135deg, #2D1039 0%, #6B2D82 100%)"
+          }
+        }
+      },
+      "block_order": [
+        "spot_pastel",
+        "spot_purple"
+      ],
+      "settings": {
+        "bg_color": "#FCF9FE",
+        "padding_top": 56,
+        "padding_bottom": 56
       }
     },
     "featured_women": {
@@ -315,9 +512,12 @@
     }
   },
   "order": [
+    "drshn_story_bubbles",
     "drshn_hero_carousel",
     "drshn_category_showcase",
     "drshn_deal_of_week",
+    "drshn_occasions",
+    "drshn_trend_spotlight",
     "featured_women",
     "featured_men",
     "featured_home",

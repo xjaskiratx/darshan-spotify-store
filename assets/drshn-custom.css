@@ -5,12 +5,14 @@
 
 :root {
   --drshn-purple: #4E1F61;
+  --drshn-purple-dark: #371346;
   --drshn-purple-deep: #3E154F;
   --drshn-purple-mid: #6B2D82;
   --drshn-pastel-lavender: #F3EBF8;
   --drshn-pastel-lilac: #E6D6F2;
   --drshn-pastel-blush: #F8ECF2;
   --drshn-pastel-rose: #F3DCE8;
+  --drshn-pastel-rose-dark: #DFB5CB;
   --drshn-gold: #B9935A;
   --drshn-ivory: #FCF9FE;
   --drshn-ink: #26172B;
@@ -84,7 +86,24 @@
   border-radius: 99px;
 }
 
-/* Buttons polish */
+/* =========================================================
+   GLOBAL INTERACTION RULES
+   - NO hover sliding/translating on cards/elements
+   - Smooth scale(1.05) on hover: 300ms up, 200ms back to 1
+   - All buttons are tactile and darken on hover
+   ========================================================= */
+
+.drshn-btn,
+.button,
+button[type="submit"],
+.shopify-payment-button__button,
+.card__media .media,
+.drshn-scale-hover {
+  transform: scale(1);
+  transition: transform 200ms ease, background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+/* Tactile Buttons — darken on hover, subtle press on active */
 .drshn-btn {
   display: inline-flex;
   align-items: center;
@@ -99,7 +118,22 @@
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 2px 6px rgba(62, 21, 79, 0.14);
+}
+
+.drshn-btn:hover,
+.button:hover,
+button[type="submit"]:hover {
+  transform: scale(1.05);
+  transition: transform 300ms ease, background-color 220ms ease, color 220ms ease, border-color 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+  box-shadow: 0 6px 16px rgba(62, 21, 79, 0.22);
+}
+
+.drshn-btn:active,
+.button:active,
+button[type="submit"]:active {
+  transform: scale(0.98);
+  transition: transform 100ms ease;
 }
 
 .drshn-btn--primary {
@@ -108,8 +142,8 @@
 }
 
 .drshn-btn--primary:hover {
-  background-color: var(--drshn-purple-deep);
-  transform: translateY(-1px);
+  background-color: var(--drshn-purple-dark);
+  color: #FFFFFF;
 }
 
 .drshn-btn--pastel {
@@ -118,19 +152,52 @@
 }
 
 .drshn-btn--pastel:hover {
-  background-color: #FFFFFF;
-  transform: translateY(-1px);
+  background-color: var(--drshn-pastel-rose-dark);
+  color: #2A0F36;
 }
 
 .drshn-btn--outline {
   background-color: transparent;
   color: var(--drshn-purple);
   border-color: var(--drshn-purple);
+  box-shadow: none;
 }
 
 .drshn-btn--outline:hover {
-  background-color: var(--drshn-purple);
+  background-color: var(--drshn-purple-dark);
+  border-color: var(--drshn-purple-dark);
   color: #FFFFFF;
+}
+
+/* Dawn standard button darkening on hover */
+.button--primary:hover,
+.button:not(.button--secondary):not(.button--tertiary):hover {
+  filter: brightness(0.84);
+}
+
+.button--secondary:hover {
+  background-color: var(--drshn-purple-dark);
+  color: #FFFFFF;
+  border-color: var(--drshn-purple-dark);
+}
+
+/* Global card / product image hover — smooth scale(1.05), zero slide */
+.card-wrapper,
+.card-wrapper .card,
+.card-wrapper .card__inner {
+  transform: none !important;
+}
+
+.card-wrapper .media > img,
+.drshn-scale-img {
+  transform: scale(1);
+  transition: transform 200ms ease;
+}
+
+.card-wrapper:hover .media > img,
+.drshn-scale-hover:hover {
+  transform: scale(1.05) !important;
+  transition: transform 300ms ease;
 }
 
 /* Dawn featured collection polish */
@@ -147,6 +214,70 @@
 .price--on-sale .price-item--sale {
   color: var(--drshn-purple);
   font-weight: 600;
+}
+
+/* Cart drawer policy notice */
+.drshn-cart-policy {
+  background-color: var(--drshn-pastel-lavender);
+  border: 1px solid var(--drshn-border);
+  border-radius: 8px;
+  padding: 1rem 1.4rem;
+  margin: 0 0 1.2rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--drshn-purple-deep);
+  text-align: center;
+}
+
+.drshn-cart-policy strong {
+  color: var(--drshn-purple);
+}
+
+/* Floating WhatsApp Styling Concierge */
+.drshn-whatsapp-fab {
+  position: fixed;
+  right: 2.2rem;
+  bottom: 2.2rem;
+  z-index: 99;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.1rem 1.8rem;
+  border-radius: 99px;
+  background-color: #1F7A4D;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 24px rgba(31, 122, 77, 0.34);
+  transform: scale(1);
+  transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.drshn-whatsapp-fab:hover {
+  background-color: #165938;
+  color: #FFFFFF;
+  transform: scale(1.05);
+  transition: transform 300ms ease, background-color 220ms ease, box-shadow 220ms ease;
+  box-shadow: 0 12px 28px rgba(22, 89, 56, 0.42);
+}
+
+.drshn-whatsapp-fab:active {
+  transform: scale(0.98);
+  transition: transform 100ms ease;
+}
+
+@media screen and (max-width: 749px) {
+  .drshn-whatsapp-fab {
+    right: 1.6rem;
+    bottom: 1.6rem;
+    padding: 1.2rem;
+  }
+
+  .drshn-whatsapp-fab__label {
+    display: none;
+  }
 }
 
 /* Footer policy notice styling */

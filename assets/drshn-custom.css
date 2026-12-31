@@ -366,8 +366,8 @@ button[type="submit"]:not(.drshn-icon-btn):not(.drawer__close) {
    ========================================================= */
 .collection slider-component .slider--desktop,
 .collection slider-component .slider--tablet {
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 5vw, #000 calc(100% - 5vw), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 5vw, #000 calc(100% - 5vw), transparent 100%);
 }
 
 .collection .product-grid {
@@ -411,6 +411,19 @@ button[type="submit"]:not(.drshn-icon-btn):not(.drawer__close) {
 
 .collection .card-wrapper .quick-add {
   margin-top: auto;
+}
+
+/* =========================================================
+   SEAMLESS SECTION-TO-SECTION BACKGROUND FADES
+   ========================================================= */
+.shopify-section .collection.color-scheme-2 .gradient,
+.shopify-section .collection.color-scheme-2 {
+  background: linear-gradient(180deg, #F3EBF8 0%, #F3EBF8 calc(100% - 8rem), #FCF9FE 100%) !important;
+}
+
+.shopify-section .collection.color-scheme-1 .gradient,
+.shopify-section .collection.color-scheme-1 {
+  background: linear-gradient(180deg, #FCF9FE 0%, #FCF9FE calc(100% - 8rem), #F3EBF8 100%) !important;
 }
 
 /* Smooth horizontal carousels */

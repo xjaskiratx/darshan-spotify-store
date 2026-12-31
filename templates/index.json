@@ -6,7 +6,7 @@
         "slide_women": {
           "type": "slide",
           "settings": {
-            "fallback_gradient": "linear-gradient(125deg, #3E154F 0%, #6B2D82 55%, #B57BB0 100%)",
+            "fallback_gradient": "linear-gradient(125deg, #1B0C38 0%, #3B1E73 55%, #7E57C2 100%)",
             "overlay_opacity": 70,
             "alignment": "left",
             "badge": "DRSHN · Women's Festive Edit",
@@ -21,7 +21,7 @@
         "slide_men": {
           "type": "slide",
           "settings": {
-            "fallback_gradient": "linear-gradient(125deg, #280E34 0%, #522068 55%, #8F5A9E 100%)",
+            "fallback_gradient": "linear-gradient(125deg, #160A2E 0%, #2C1658 55%, #5E35A3 100%)",
             "overlay_opacity": 70,
             "alignment": "left",
             "badge": "DRSHN · Men's Ethnic Collection",
@@ -36,7 +36,7 @@
         "slide_home": {
           "type": "slide",
           "settings": {
-            "fallback_gradient": "linear-gradient(125deg, #4E1F61 0%, #7C4487 55%, #D3B0CE 100%)",
+            "fallback_gradient": "linear-gradient(125deg, #24114A 0%, #4E2C8E 55%, #9C7ED8 100%)",
             "overlay_opacity": 65,
             "alignment": "left",
             "badge": "DRSHN · Home & Living",
@@ -105,7 +105,7 @@
         "eyebrow": "Curated Departments",
         "heading": "Shop by Category",
         "subtitle": "Explore our three signature worlds (Women, Men, and Home & Living), crafted with DRSHN's signature grace.",
-        "bg_color": "#FCF9FE",
+        "bg_color": "#F8F6FD",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -137,7 +137,7 @@
             "kicker": "Wedding Edit",
             "title": "Festive & Wedding",
             "cta_label": "Shop Festive",
-            "fallback_gradient": "linear-gradient(155deg, #3E154F 0%, #8E569E 100%)",
+            "fallback_gradient": "linear-gradient(155deg, #24114A 0%, #5E35A3 100%)",
             "link": "/collections/women"
           }
         },
@@ -147,7 +147,7 @@
             "kicker": "Effortless Style",
             "title": "Everyday Grace",
             "cta_label": "Shop Kurtis",
-            "fallback_gradient": "linear-gradient(155deg, #6B2D82 0%, #C89EC4 100%)",
+            "fallback_gradient": "linear-gradient(155deg, #3B1E73 0%, #8A68C8 100%)",
             "link": "/collections/kurti-sets"
           }
         },
@@ -157,7 +157,7 @@
             "kicker": "Heritage Tailoring",
             "title": "Royal Men's Edit",
             "cta_label": "Shop Men",
-            "fallback_gradient": "linear-gradient(155deg, #280E34 0%, #5B2E70 100%)",
+            "fallback_gradient": "linear-gradient(155deg, #160A2E 0%, #3B1E73 100%)",
             "link": "/collections/men"
           }
         },
@@ -167,7 +167,7 @@
             "kicker": "Serene Spaces",
             "title": "Home Refresh",
             "cta_label": "Shop Home",
-            "fallback_gradient": "linear-gradient(155deg, #5C2970 0%, #D3B0CE 100%)",
+            "fallback_gradient": "linear-gradient(155deg, #2F1760 0%, #9E85D4 100%)",
             "link": "/collections/home-and-living"
           }
         }
@@ -182,7 +182,7 @@
         "eyebrow": "Dressed for Every Moment",
         "heading": "Shop by Occasion",
         "subtitle": "Inspired edits curated for weddings, festivities, everyday elegance, and serene pastel homes.",
-        "bg_color": "#F3EBF8",
+        "bg_color": "#EFEAF9",
         "padding_top": 60,
         "padding_bottom": 64
       }
@@ -218,7 +218,7 @@
         "spot_purple"
       ],
       "settings": {
-        "bg_color": "#FCF9FE",
+        "bg_color": "#F8F6FD",
         "padding_top": 56,
         "padding_bottom": 56
       }
@@ -355,7 +355,7 @@
         "subtitle": "Tap any reel to watch our latest ethnic wear drapes, styling looks, and home collections directly on Instagram.",
         "instagram_profile_url": "https://www.instagram.com/darshantextile_market",
         "cta_label": "Follow @darshantextile_market",
-        "bg_color": "#FCF9FE",
+        "bg_color": "#F8F6FD",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -403,7 +403,7 @@
         "policy_4"
       ],
       "settings": {
-        "bg_color": "#F3EBF8",
+        "bg_color": "#EFEAF9",
         "padding_top": 52,
         "padding_bottom": 60
       }

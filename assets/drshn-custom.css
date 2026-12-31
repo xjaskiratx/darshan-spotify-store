@@ -4,23 +4,23 @@
    ========================================================= */
 
 :root {
-  --drshn-purple: #4E1F61;
-  --drshn-purple-dark: #341142;
-  --drshn-purple-deep: #3E154F;
-  --drshn-purple-mid: #6B2D82;
-  --drshn-pastel-lavender: #F3EBF8;
-  --drshn-pastel-lilac: #E6D6F2;
-  --drshn-pastel-blush: #F8ECF2;
-  --drshn-pastel-rose: #F3DCE8;
-  --drshn-pastel-rose-dark: #DDAEC8;
+  --drshn-purple: #3B1E73;
+  --drshn-purple-dark: #24114A;
+  --drshn-purple-deep: #24114A;
+  --drshn-purple-mid: #5E35A3;
+  --drshn-pastel-lavender: #EFEAF9;
+  --drshn-pastel-lilac: #DDD3F3;
+  --drshn-pastel-blush: #F2EEF9;
+  --drshn-pastel-rose: #E8DFF8;
+  --drshn-pastel-rose-dark: #CFC0EE;
   --drshn-gold: #B98D43;
   --drshn-gold-deep: #7D5A24;
   --drshn-gold-bright: #E6C77E;
   --drshn-gold-sheen: #FFF4D2;
-  --drshn-ivory: #FCF9FE;
-  --drshn-ink: #26172B;
-  --drshn-muted: #66516E;
-  --drshn-border: rgba(78, 31, 97, 0.14);
+  --drshn-ivory: #F8F6FD;
+  --drshn-ink: #1D1330;
+  --drshn-muted: #594A73;
+  --drshn-border: rgba(59, 30, 115, 0.16);
 }
 
 /* Announcement bar elegance */
@@ -124,12 +124,12 @@
 /* Section eyebrows & subtitles */
 .drshn-eyebrow {
   display: inline-block;
-  font-size: 1.15rem;
-  letter-spacing: 0.22em;
+  font-size: 1.35rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--drshn-purple-mid);
   font-weight: 600;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.9rem;
 }
 
 .drshn-section-title {
@@ -141,11 +141,11 @@
 }
 
 .drshn-section-subtitle {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   color: var(--drshn-muted);
   margin: 0 auto;
-  max-width: 56rem;
-  line-height: 1.6;
+  max-width: 62rem;
+  line-height: 1.65;
 }
 
 .drshn-divider {
@@ -446,12 +446,12 @@ button[type="submit"]:not(.drshn-icon-btn):not(.drawer__close) {
 
 .shopify-section > .color-scheme-2,
 .shopify-section > .color-scheme-2.gradient {
-  background: linear-gradient(180deg, #F3EBF8 0%, #F3EBF8 calc(100% - 10rem), #FCF9FE 100%) !important;
+  background: linear-gradient(180deg, #EFEAF9 0%, #EFEAF9 calc(100% - 10rem), #F8F6FD 100%) !important;
 }
 
 .shopify-section > .color-scheme-1,
 .shopify-section > .color-scheme-1.gradient {
-  background: linear-gradient(180deg, #FCF9FE 0%, #FCF9FE calc(100% - 10rem), #F3EBF8 100%) !important;
+  background: linear-gradient(180deg, #F8F6FD 0%, #F8F6FD calc(100% - 10rem), #EFEAF9 100%) !important;
 }
 
 .shopify-section > .color-scheme-2 .collection,

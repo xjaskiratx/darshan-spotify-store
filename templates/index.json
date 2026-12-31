@@ -1,51 +1,140 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "drshn_hero_carousel": {
+      "type": "drshn-hero-carousel",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "slide_women": {
+          "type": "slide",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "fallback_gradient": "linear-gradient(125deg, #3E154F 0%, #6B2D82 55%, #B57BB0 100%)",
+            "overlay_opacity": 70,
+            "alignment": "left",
+            "badge": "DRSHN · Women's Festive Edit",
+            "heading": "Grace Woven in Royal Purple & Pastels",
+            "subheading": "Discover curated Sarees, Kurti Sets, Co-ord Sets and Women's Ethnic wear designed for timeless celebration.",
+            "button_label": "Shop Women",
+            "button_link": "/collections/women",
+            "secondary_button_label": "Explore All",
+            "secondary_button_link": "/collections/all"
           }
         },
-        "button": {
-          "type": "buttons",
+        "slide_men": {
+          "type": "slide",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "fallback_gradient": "linear-gradient(125deg, #280E34 0%, #522068 55%, #8F5A9E 100%)",
+            "overlay_opacity": 70,
+            "alignment": "left",
+            "badge": "DRSHN · Men's Ethnic Collection",
+            "heading": "Tailored Kurtas & Modi Jackets",
+            "subheading": "Sharp festive Kurtas, structured Modi Jackets, Bottom Wear and Top Wear crafted for effortless sophistication.",
+            "button_label": "Shop Men",
+            "button_link": "/collections/men",
+            "secondary_button_label": "View Kurta Edit",
+            "secondary_button_link": "/collections/kurta"
+          }
+        },
+        "slide_home": {
+          "type": "slide",
+          "settings": {
+            "fallback_gradient": "linear-gradient(125deg, #4E1F61 0%, #7C4487 55%, #D3B0CE 100%)",
+            "overlay_opacity": 65,
+            "alignment": "left",
+            "badge": "DRSHN · Home & Living",
+            "heading": "Soft Pastel Comfort for Every Room",
+            "subheading": "Plush Blankets & Comforters, breathable Bed Sheets, and statement Door Mats & Runners.",
+            "button_label": "Shop Home & Living",
+            "button_link": "/collections/home-and-living",
+            "secondary_button_label": "Browse Bed Sheets",
+            "secondary_button_link": "/collections/bed-sheets"
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "slide_women",
+        "slide_men",
+        "slide_home"
       ],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "accessibility_label": "DRSHN Featured Collections",
+        "desktop_height": 580,
+        "mobile_height": 460,
+        "autoplay": true,
+        "autoplay_speed": 5
       }
     },
-    "featured_collection": {
+    "drshn_category_showcase": {
+      "type": "drshn-category-showcase",
+      "blocks": {
+        "cat_women": {
+          "type": "category",
+          "settings": {
+            "fallback_gradient": "linear-gradient(135deg, #4E1F61 0%, #9E68A6 100%)",
+            "kicker": "Ethnic Elegance",
+            "title": "Women",
+            "subcategories": "Sarees, Kurti Sets, Co-ord Sets, Women's Ethnic",
+            "link": "/collections/women"
+          }
+        },
+        "cat_men": {
+          "type": "category",
+          "settings": {
+            "fallback_gradient": "linear-gradient(135deg, #2D1039 0%, #6B3680 100%)",
+            "kicker": "Royal Tradition",
+            "title": "Men",
+            "subcategories": "Kurta, Modi Jackets, Bottom Wear, Top Wear",
+            "link": "/collections/men"
+          }
+        },
+        "cat_home": {
+          "type": "category",
+          "settings": {
+            "fallback_gradient": "linear-gradient(135deg, #6B2D82 0%, #C89EC4 100%)",
+            "kicker": "Pastel Comfort",
+            "title": "Home & Living",
+            "subcategories": "Blankets & Comforters, Bed Sheets, Door Mats & Runners",
+            "link": "/collections/home-and-living"
+          }
+        }
+      },
+      "block_order": [
+        "cat_women",
+        "cat_men",
+        "cat_home"
+      ],
+      "settings": {
+        "eyebrow": "Curated Departments",
+        "heading": "Shop by Category",
+        "subtitle": "Explore our three signature worlds — Women, Men, and Home & Living — crafted with DRSHN's signature grace.",
+        "bg_color": "#FCF9FE",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "drshn_deal_of_week": {
+      "type": "drshn-deal-of-week",
+      "settings": {
+        "eyebrow": "Limited Time Offer",
+        "badge": "Deal of the Week",
+        "heading": "Festive Saree & Kurti Spotlight",
+        "description": "Our most-loved seasonal pick in regal plum and soft pastel accents. Grab it before this week's offer ends.",
+        "price_text": "₹2,499",
+        "compare_price_text": "₹3,999",
+        "save_text": "Save 37%",
+        "end_date": "2027-01-10T23:59:59",
+        "button_label": "Claim This Deal",
+        "button_link": "/collections/all",
+        "policy_note": "Prepaid orders only via Razorpay · No returns or exchanges.",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "featured_women": {
       "type": "featured-collection",
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
+        "title": "Women's Ethnic Edit",
+        "heading_size": "h1",
+        "description": "<p>Sarees, Kurti Sets, Co-ord Sets &amp; Festive Styles</p>",
+        "show_description": true,
         "description_style": "body",
         "collection": "all",
         "products_to_show": 8,
@@ -53,23 +142,186 @@
         "color_scheme": "scheme-1",
         "full_width": false,
         "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
+        "view_all_style": "outline",
+        "enable_desktop_slider": true,
+        "swipe_on_mobile": true,
+        "image_ratio": "portrait",
         "image_shape": "default",
         "show_secondary_image": true,
         "show_vendor": false,
         "show_rating": false,
-        "quick_add": "none",
+        "quick_add": "standard",
         "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "padding_top": 56,
+        "padding_bottom": 40
+      }
+    },
+    "featured_men": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Men's Heritage Carousel",
+        "heading_size": "h1",
+        "description": "<p>Kurtas, Modi Jackets, Bottom Wear &amp; Top Wear</p>",
+        "show_description": true,
+        "description_style": "body",
+        "collection": "all",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-2",
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "outline",
+        "enable_desktop_slider": true,
+        "swipe_on_mobile": true,
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "padding_top": 56,
+        "padding_bottom": 48
+      }
+    },
+    "featured_home": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Home & Living Essentials",
+        "heading_size": "h1",
+        "description": "<p>Blankets &amp; Comforters, Bed Sheets, Door Mats &amp; Runners</p>",
+        "show_description": true,
+        "description_style": "body",
+        "collection": "all",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "outline",
+        "enable_desktop_slider": true,
+        "swipe_on_mobile": true,
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "drshn_reels": {
+      "type": "drshn-reels",
+      "blocks": {
+        "reel_1": {
+          "type": "reel",
+          "settings": {
+            "caption": "Royal Purple Saree Drape",
+            "fallback_gradient": "linear-gradient(160deg, #3E154F 0%, #6B2D82 55%, #C89EC4 100%)",
+            "reel_url": "https://www.instagram.com/darshantextile_market/reels/"
+          }
+        },
+        "reel_2": {
+          "type": "reel",
+          "settings": {
+            "caption": "Festive Kurti & Co-ord Sets",
+            "fallback_gradient": "linear-gradient(160deg, #4E1F61 0%, #8E569E 55%, #E8C5D8 100%)",
+            "reel_url": "https://www.instagram.com/darshantextile_market/reels/"
+          }
+        },
+        "reel_3": {
+          "type": "reel",
+          "settings": {
+            "caption": "Men's Kurta & Modi Jackets",
+            "fallback_gradient": "linear-gradient(160deg, #2A0F36 0%, #58286B 55%, #9B74A8 100%)",
+            "reel_url": "https://www.instagram.com/darshantextile_market/reels/"
+          }
+        },
+        "reel_4": {
+          "type": "reel",
+          "settings": {
+            "caption": "Luxe Bed Sheets & Comforters",
+            "fallback_gradient": "linear-gradient(160deg, #5C2970 0%, #9E68A6 55%, #F2D9E6 100%)",
+            "reel_url": "https://www.instagram.com/darshantextile_market/reels/"
+          }
+        }
+      },
+      "block_order": [
+        "reel_1",
+        "reel_2",
+        "reel_3",
+        "reel_4"
+      ],
+      "settings": {
+        "eyebrow": "@darshantextile_market",
+        "heading": "Watch & Shop Our Reels",
+        "subtitle": "Tap any reel to watch our latest ethnic wear drapes, styling looks, and home collections directly on Instagram.",
+        "instagram_profile_url": "https://www.instagram.com/darshantextile_market",
+        "cta_label": "Follow @darshantextile_market",
+        "bg_color": "#F3EBF8",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "drshn_policy_strip": {
+      "type": "drshn-policy-strip",
+      "blocks": {
+        "policy_1": {
+          "type": "item",
+          "settings": {
+            "icon": "prepaid",
+            "title": "Prepaid Orders Only",
+            "text": "Cash on Delivery (COD) is not available. All orders are prepaid."
+          }
+        },
+        "policy_2": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure Razorpay Payments",
+            "text": "Pay safely with UPI, credit/debit cards, and netbanking via Razorpay."
+          }
+        },
+        "policy_3": {
+          "type": "item",
+          "settings": {
+            "icon": "policy",
+            "title": "No Returns & Exchange",
+            "text": "All sales are final. Please check product details and size before ordering."
+          }
+        },
+        "policy_4": {
+          "type": "item",
+          "settings": {
+            "icon": "store",
+            "title": "Sangamner Flagship Store",
+            "text": "Vidhyanagar, opp. IDBI & IDFC Bank · Call 8390005001."
+          }
+        }
+      },
+      "block_order": [
+        "policy_1",
+        "policy_2",
+        "policy_3",
+        "policy_4"
+      ],
+      "settings": {
+        "bg_color": "#FCF9FE",
+        "padding_top": 52,
+        "padding_bottom": 60
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "drshn_hero_carousel",
+    "drshn_category_showcase",
+    "drshn_deal_of_week",
+    "featured_women",
+    "featured_men",
+    "featured_home",
+    "drshn_reels",
+    "drshn_policy_strip"
   ]
 }

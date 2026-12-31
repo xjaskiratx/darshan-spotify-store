@@ -1,0 +1,194 @@
+{%- style -%}
+  #drshn-policies-{{ section.id }} {
+    padding: {{ section.settings.padding_top }}px 2.4rem {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.bg_color }};
+    border-top: 1px solid rgba(78, 31, 97, 0.1);
+  }
+
+  #drshn-policies-{{ section.id }} .drshn-policies__inner {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  #drshn-policies-{{ section.id }} .drshn-policy-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(78, 31, 97, 0.1);
+    border-radius: 12px;
+    padding: 2.4rem 2rem;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(62, 21, 79, 0.04);
+  }
+
+  #drshn-policies-{{ section.id }} .drshn-policy-card__icon {
+    width: 4.8rem;
+    height: 4.8rem;
+    margin: 0 auto 1.4rem;
+    border-radius: 50%;
+    background: #F3EBF8;
+    color: #4E1F61;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #drshn-policies-{{ section.id }} .drshn-policy-card__title {
+    font-family: var(--font-heading-family);
+    font-size: 1.9rem;
+    color: #3E154F;
+    margin: 0 0 0.6rem;
+    font-weight: 600;
+  }
+
+  #drshn-policies-{{ section.id }} .drshn-policy-card__text {
+    font-size: 1.35rem;
+    line-height: 1.55;
+    color: #66516E;
+    margin: 0;
+  }
+
+  @media screen and (max-width: 989px) {
+    #drshn-policies-{{ section.id }} .drshn-policies__inner {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 549px) {
+    #drshn-policies-{{ section.id }} .drshn-policies__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+{%- endstyle -%}
+
+<section id="drshn-policies-{{ section.id }}">
+  <div class="drshn-policies__inner">
+    {%- for block in section.blocks -%}
+      <div class="drshn-policy-card" {{ block.shopify_attributes }}>
+        <div class="drshn-policy-card__icon" aria-hidden="true">
+          {%- case block.settings.icon -%}
+            {%- when 'prepaid' -%}
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+            {%- when 'shield' -%}
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+            {%- when 'policy' -%}
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            {%- else -%}
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          {%- endcase -%}
+        </div>
+        <h3 class="drshn-policy-card__title">{{ block.settings.title | escape }}</h3>
+        <p class="drshn-policy-card__text">{{ block.settings.text | escape }}</p>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "DRSHN Policy & Trust Bar",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#FCF9FE"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Trust / Policy item",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "prepaid", "label": "Card / Prepaid" },
+            { "value": "shield", "label": "Shield / Secure" },
+            { "value": "policy", "label": "Info / Policy" },
+            { "value": "store", "label": "Store / Location" }
+          ],
+          "default": "prepaid"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Prepaid Orders Only"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Description",
+          "default": "No Cash on Delivery. All orders are confirmed via prepaid checkout."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DRSHN Policy & Trust Bar",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "icon": "prepaid",
+            "title": "Prepaid Orders Only",
+            "text": "We accept prepaid orders only. Cash on Delivery (COD) is not available."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure Razorpay Checkout",
+            "text": "Fast, encrypted payments via UPI, cards, and netbanking powered by Razorpay."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "policy",
+            "title": "No Returns & Exchange",
+            "text": "All sales are final. Please review product details & sizing before ordering."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "store",
+            "title": "Visit Our Sangamner Store",
+            "text": "Vidhyanagar, opp. IDBI & IDFC Bank, Sangamner 422605 · Call 8390005001."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

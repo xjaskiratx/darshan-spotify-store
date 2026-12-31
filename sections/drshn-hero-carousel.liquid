@@ -1,0 +1,503 @@
+{%- style -%}
+  #drshn-hero-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+    background: #3E154F;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__track {
+    display: flex;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__slide {
+    position: relative;
+    flex: 0 0 100%;
+    min-height: {{ section.settings.desktop_height }}px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__decorative {
+    position: absolute;
+    right: -6%;
+    top: -18%;
+    width: 52rem;
+    height: 52rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(243, 220, 232, 0.22) 0%, rgba(185, 147, 90, 0.08) 48%, transparent 72%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 6rem 2.4rem;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__content {
+    max-width: 60rem;
+    color: #FAF5FC;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__content--center {
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 1.4rem;
+    border-radius: 99px;
+    background: rgba(243, 220, 232, 0.16);
+    border: 1px solid rgba(243, 220, 232, 0.42);
+    color: #F8ECF2;
+    font-size: 1.15rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1.8rem;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__heading {
+    font-family: var(--font-heading-family);
+    font-size: clamp(3.4rem, 5.8vw, 5.8rem);
+    line-height: 1.08;
+    margin: 0 0 1.6rem;
+    color: #FFFFFF;
+    font-weight: 500;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__text {
+    font-size: clamp(1.5rem, 1.8vw, 1.8rem);
+    line-height: 1.65;
+    color: rgba(250, 245, 252, 0.9);
+    margin: 0 0 2.8rem;
+    max-width: 50rem;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__content--center .drshn-hero__text {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__content--center .drshn-hero__actions {
+    justify-content: center;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__btn-ghost {
+    background: transparent;
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, 0.65);
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: #FFFFFF;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    width: 4.4rem;
+    height: 4.4rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(62, 21, 79, 0.45);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__arrow:hover {
+    background: rgba(62, 21, 79, 0.85);
+    transform: translateY(-50%) scale(1.05);
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__arrow--prev {
+    left: 2rem;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__arrow--next {
+    right: 2rem;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__dots {
+    position: absolute;
+    bottom: 2.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: flex;
+    gap: 1rem;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__dot {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 99px;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.4);
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__dot.is-active {
+    width: 3rem;
+    background: #F3DCE8;
+  }
+
+  @media screen and (max-width: 749px) {
+    #drshn-hero-{{ section.id }} .drshn-hero__slide {
+      min-height: {{ section.settings.mobile_height }}px;
+    }
+
+    #drshn-hero-{{ section.id }} .drshn-hero__inner {
+      padding: 4.5rem 2rem 6.5rem;
+    }
+
+    #drshn-hero-{{ section.id }} .drshn-hero__arrow {
+      display: none;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="drshn-hero-{{ section.id }}"
+  class="drshn-hero"
+  aria-label="{{ section.settings.accessibility_label | escape }}"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-interval="{{ section.settings.autoplay_speed | times: 1000 }}"
+>
+  <div class="drshn-hero__track" data-hero-track>
+    {%- for block in section.blocks -%}
+      {%- assign grad = block.settings.fallback_gradient | default: 'linear-gradient(125deg, #3E154F 0%, #6B2D82 55%, #A66E9E 100%)' -%}
+      <div
+        class="drshn-hero__slide"
+        style="background: {{ grad }};"
+        {{ block.shopify_attributes }}
+      >
+        {%- if block.settings.image != blank -%}
+          {{
+            block.settings.image
+            | image_url: width: 2000
+            | image_tag:
+              class: 'drshn-hero__bg-img',
+              loading: 'eager',
+              widths: '750, 1100, 1500, 2000',
+              sizes: '100vw',
+              alt: block.settings.heading | default: 'DRSHN Banner'
+          }}
+        {%- endif -%}
+
+        <div
+          class="drshn-hero__overlay"
+          style="background: linear-gradient(95deg, rgba(42, 13, 53, {{ block.settings.overlay_opacity | divided_by: 100.0 }}) 0%, rgba(62, 21, 79, {{ block.settings.overlay_opacity | times: 0.65 | divided_by: 100.0 }}) 55%, rgba(62, 21, 79, 0.18) 100%);"
+        ></div>
+        <div class="drshn-hero__decorative" aria-hidden="true"></div>
+
+        <div class="drshn-hero__inner">
+          <div class="drshn-hero__content{% if block.settings.alignment == 'center' %} drshn-hero__content--center{% endif %}">
+            {%- if block.settings.badge != blank -%}
+              <span class="drshn-hero__badge">{{ block.settings.badge | escape }}</span>
+            {%- endif -%}
+            {%- if block.settings.heading != blank -%}
+              <h1 class="drshn-hero__heading">{{ block.settings.heading | escape }}</h1>
+            {%- endif -%}
+            {%- if block.settings.subheading != blank -%}
+              <p class="drshn-hero__text">{{ block.settings.subheading | escape }}</p>
+            {%- endif -%}
+            <div class="drshn-hero__actions">
+              {%- if block.settings.button_label != blank -%}
+                <a
+                  href="{{ block.settings.button_link | default: routes.all_products_collection_url }}"
+                  class="drshn-btn drshn-btn--pastel"
+                >
+                  {{ block.settings.button_label | escape }}
+                </a>
+              {%- endif -%}
+              {%- if block.settings.secondary_button_label != blank -%}
+                <a
+                  href="{{ block.settings.secondary_button_link | default: routes.collections_url }}"
+                  class="drshn-btn drshn-hero__btn-ghost"
+                >
+                  {{ block.settings.secondary_button_label | escape }}
+                </a>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if section.blocks.size > 1 -%}
+    <button type="button" class="drshn-hero__arrow drshn-hero__arrow--prev" data-hero-prev aria-label="Previous slide">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button type="button" class="drshn-hero__arrow drshn-hero__arrow--next" data-hero-next aria-label="Next slide">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+
+    <div class="drshn-hero__dots" role="tablist" aria-label="Slides">
+      {%- for block in section.blocks -%}
+        <button
+          type="button"
+          class="drshn-hero__dot{% if forloop.first %} is-active{% endif %}"
+          data-hero-dot="{{ forloop.index0 }}"
+          aria-label="Go to slide {{ forloop.index }}"
+        ></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+<script>
+  (function () {
+    const root = document.getElementById('drshn-hero-{{ section.id }}');
+    if (!root) return;
+    const track = root.querySelector('[data-hero-track]');
+    const dots = Array.from(root.querySelectorAll('[data-hero-dot]'));
+    const prevBtn = root.querySelector('[data-hero-prev]');
+    const nextBtn = root.querySelector('[data-hero-next]');
+    const total = dots.length;
+    if (total <= 1 || !track) return;
+
+    let current = 0;
+    let timer = null;
+    let startX = 0;
+
+    function goTo(index) {
+      current = (index + total) % total;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((dot, i) => dot.classList.toggle('is-active', i === current));
+    }
+
+    function startAuto() {
+      if (root.dataset.autoplay !== 'true') return;
+      stopAuto();
+      timer = setInterval(() => goTo(current + 1), Number(root.dataset.interval) || 5500);
+    }
+
+    function stopAuto() {
+      if (timer) clearInterval(timer);
+    }
+
+    prevBtn?.addEventListener('click', () => { goTo(current - 1); startAuto(); });
+    nextBtn?.addEventListener('click', () => { goTo(current + 1); startAuto(); });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { goTo(i); startAuto(); }));
+
+    root.addEventListener('mouseenter', stopAuto);
+    root.addEventListener('mouseleave', startAuto);
+    root.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; stopAuto(); }, { passive: true });
+    root.addEventListener('touchend', (e) => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 45) goTo(diff > 0 ? current + 1 : current - 1);
+      startAuto();
+    }, { passive: true });
+
+    startAuto();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "DRSHN Hero Carousel",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "accessibility_label",
+      "label": "Accessibility label",
+      "default": "DRSHN Featured Collections"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "min": 420,
+      "max": 760,
+      "step": 20,
+      "unit": "px",
+      "label": "Desktop slide height",
+      "default": 580
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "min": 360,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "label": "Mobile slide height",
+      "default": 460
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-rotate slides",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 9,
+      "step": 1,
+      "unit": "s",
+      "label": "Change slides every",
+      "default": 5
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Banner slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background image"
+        },
+        {
+          "type": "text",
+          "id": "fallback_gradient",
+          "label": "Fallback gradient (when no image uploaded)",
+          "default": "linear-gradient(125deg, #3E154F 0%, #6B2D82 55%, #A66E9E 100%)"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "unit": "%",
+          "label": "Overlay opacity",
+          "default": 75
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Text alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Top badge text",
+          "default": "New Festive Edit"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Timeless Ethnic Elegance"
+        },
+        {
+          "type": "textarea",
+          "id": "subheading",
+          "label": "Subheading",
+          "default": "Discover curated Sarees, Kurti Sets, Co-ord Sets & Royal Ethnic Wear crafted for every celebration."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Primary button label",
+          "default": "Shop Women"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Primary button link"
+        },
+        {
+          "type": "text",
+          "id": "secondary_button_label",
+          "label": "Secondary button label",
+          "default": "Explore All"
+        },
+        {
+          "type": "url",
+          "id": "secondary_button_link",
+          "label": "Secondary button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DRSHN Hero Carousel",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "badge": "DRSHN · Women's Festive Edit",
+            "heading": "Grace Woven in Royal Hues",
+            "subheading": "Explore handpicked Sarees, Kurti Sets, Co-ord Sets and Women's Ethnic silhouettes."
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "fallback_gradient": "linear-gradient(125deg, #2D1039 0%, #56236C 55%, #8F5A9E 100%)",
+            "badge": "DRSHN · Men's Collection",
+            "heading": "Refined Kurtas & Modi Jackets",
+            "subheading": "Tailored festive Kurtas, structured Modi Jackets, Bottom Wear and Top Wear for modern tradition."
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "fallback_gradient": "linear-gradient(125deg, #4E1F61 0%, #7C4487 55%, #C89EC4 100%)",
+            "badge": "DRSHN · Home & Living",
+            "heading": "Soft Pastel Comfort at Home",
+            "subheading": "Plush Blankets & Comforters, crisp Bed Sheets, and artisanal Door Mats & Runners."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

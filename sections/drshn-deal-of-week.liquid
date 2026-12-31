@@ -1,0 +1,408 @@
+{%- style -%}
+  #drshn-deal-{{ section.id }} {
+    padding: {{ section.settings.padding_top }}px 2.4rem {{ section.settings.padding_bottom }}px;
+    background: linear-gradient(135deg, #F8ECF2 0%, #F3EBF8 100%);
+    border-top: 1px solid rgba(78, 31, 97, 0.08);
+    border-bottom: 1px solid rgba(78, 31, 97, 0.08);
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-deal__inner {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 4.8rem;
+    align-items: center;
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-deal__media {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, #3E154F 0%, #7C3C91 65%, #D9B7D9 100%);
+    box-shadow: 0 20px 44px rgba(62, 21, 79, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-deal__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-deal__placeholder {
+    text-align: center;
+    color: #FAF5FC;
+    padding: 3rem;
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-deal__placeholder-title {
+    font-family: var(--font-heading-family);
+    font-size: 3.2rem;
+    margin: 0 0 0.8rem;
+    color: #FFFFFF;
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-deal__placeholder-sub {
+    font-size: 1.4rem;
+    opacity: 0.88;
+    margin: 0;
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-deal__ribbon {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    background: #3E154F;
+    color: #F8ECF2;
+    padding: 0.65rem 1.4rem;
+    border-radius: 99px;
+    font-size: 1.2rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    border: 1px solid rgba(243, 220, 232, 0.4);
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-deal__title {
+    font-family: var(--font-heading-family);
+    font-size: clamp(3rem, 4.2vw, 4.4rem);
+    line-height: 1.12;
+    color: #3E154F;
+    margin: 0.8rem 0 1.4rem;
+    font-weight: 500;
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-deal__desc {
+    font-size: 1.55rem;
+    line-height: 1.7;
+    color: #513C59;
+    margin: 0 0 2rem;
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-deal__pricing {
+    display: flex;
+    align-items: baseline;
+    gap: 1.2rem;
+    margin-bottom: 2.4rem;
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-deal__price {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #4E1F61;
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-deal__compare {
+    font-size: 1.8rem;
+    color: #8E7597;
+    text-decoration: line-through;
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-deal__save {
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 0.35rem 1rem;
+    border-radius: 99px;
+    background: #4E1F61;
+    color: #FFFFFF;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-countdown {
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 2.8rem;
+    flex-wrap: wrap;
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-countdown__box {
+    min-width: 7.4rem;
+    padding: 1.2rem 1rem;
+    background: #FFFFFF;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid rgba(78, 31, 97, 0.14);
+    box-shadow: 0 6px 16px rgba(62, 21, 79, 0.06);
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-countdown__num {
+    display: block;
+    font-family: var(--font-heading-family);
+    font-size: 2.6rem;
+    line-height: 1;
+    font-weight: 600;
+    color: #3E154F;
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-countdown__label {
+    display: block;
+    margin-top: 0.45rem;
+    font-size: 1.05rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #775C81;
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-deal__note {
+    margin-top: 1.4rem;
+    font-size: 1.25rem;
+    color: #6B5274;
+  }
+
+  @media screen and (max-width: 989px) {
+    #drshn-deal-{{ section.id }} .drshn-deal__inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="drshn-deal-{{ section.id }}"
+  data-end-date="{{ section.settings.end_date | escape }}"
+>
+  <div class="drshn-deal__inner">
+    <div class="drshn-deal__media">
+      {%- if section.settings.badge != blank -%}
+        <span class="drshn-deal__ribbon">{{ section.settings.badge | escape }}</span>
+      {%- endif -%}
+
+      {%- assign deal_image = section.settings.image -%}
+      {%- if deal_image == blank and section.settings.product != blank -%}
+        {%- assign deal_image = section.settings.product.featured_image -%}
+      {%- endif -%}
+
+      {%- if deal_image != blank -%}
+        {{
+          deal_image
+          | image_url: width: 1100
+          | image_tag:
+            class: 'drshn-deal__img',
+            loading: 'lazy',
+            widths: '500, 800, 1100',
+            alt: section.settings.heading
+        }}
+      {%- else -%}
+        <div class="drshn-deal__placeholder">
+          <p class="drshn-deal__placeholder-title">DRSHN</p>
+          <p class="drshn-deal__placeholder-sub">Assign your Deal of the Week product or upload a banner photo in the Theme Editor.</p>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="drshn-deal__content">
+      <span class="drshn-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      <h2 class="drshn-deal__title">{{ section.settings.heading | escape }}</h2>
+      <p class="drshn-deal__desc">{{ section.settings.description | escape }}</p>
+
+      {%- if section.settings.product != blank -%}
+        {%- assign p = section.settings.product -%}
+        <div class="drshn-deal__pricing">
+          <span class="drshn-deal__price">{{ p.price | money }}</span>
+          {%- if p.compare_at_price > p.price -%}
+            <span class="drshn-deal__compare">{{ p.compare_at_price | money }}</span>
+            {%- assign savings = p.compare_at_price | minus: p.price | times: 100 | divided_by: p.compare_at_price -%}
+            <span class="drshn-deal__save">Save {{ savings }}%</span>
+          {%- endif -%}
+        </div>
+      {%- elsif section.settings.price_text != blank -%}
+        <div class="drshn-deal__pricing">
+          <span class="drshn-deal__price">{{ section.settings.price_text | escape }}</span>
+          {%- if section.settings.compare_price_text != blank -%}
+            <span class="drshn-deal__compare">{{ section.settings.compare_price_text | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.save_text != blank -%}
+            <span class="drshn-deal__save">{{ section.settings.save_text | escape }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <div class="drshn-countdown" data-countdown aria-label="Offer countdown">
+        <div class="drshn-countdown__box">
+          <span class="drshn-countdown__num" data-days>04</span>
+          <span class="drshn-countdown__label">Days</span>
+        </div>
+        <div class="drshn-countdown__box">
+          <span class="drshn-countdown__num" data-hours>12</span>
+          <span class="drshn-countdown__label">Hours</span>
+        </div>
+        <div class="drshn-countdown__box">
+          <span class="drshn-countdown__num" data-mins>35</span>
+          <span class="drshn-countdown__label">Mins</span>
+        </div>
+        <div class="drshn-countdown__box">
+          <span class="drshn-countdown__num" data-secs>00</span>
+          <span class="drshn-countdown__label">Secs</span>
+        </div>
+      </div>
+
+      {%- assign cta_url = section.settings.button_link -%}
+      {%- if cta_url == blank and section.settings.product != blank -%}
+        {%- assign cta_url = section.settings.product.url -%}
+      {%- endif -%}
+      <a
+        href="{{ cta_url | default: routes.all_products_collection_url }}"
+        class="drshn-btn drshn-btn--primary"
+      >
+        {{ section.settings.button_label | escape }}
+      </a>
+
+      {%- if section.settings.policy_note != blank -%}
+        <p class="drshn-deal__note">{{ section.settings.policy_note | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const root = document.getElementById('drshn-deal-{{ section.id }}');
+    if (!root) return;
+    const rawDate = root.dataset.endDate;
+    const daysEl = root.querySelector('[data-days]');
+    const hoursEl = root.querySelector('[data-hours]');
+    const minsEl = root.querySelector('[data-mins]');
+    const secsEl = root.querySelector('[data-secs]');
+    if (!daysEl) return;
+
+    let target = rawDate ? new Date(rawDate).getTime() : NaN;
+    if (Number.isNaN(target) || target < Date.now()) {
+      // Rolling 4-day showcase window until merchant sets an end date
+      target = Date.now() + 4 * 24 * 60 * 60 * 1000 + 12 * 60 * 60 * 1000;
+    }
+
+    function pad(n) {
+      return String(Math.max(0, n)).padStart(2, '0');
+    }
+
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      daysEl.textContent = pad(d);
+      hoursEl.textContent = pad(h);
+      minsEl.textContent = pad(m);
+      secsEl.textContent = pad(s);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "DRSHN Deal of the Week",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "Limited Time Offer"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Image badge text",
+      "default": "Deal of the Week"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Festive Saree & Kurti Edit"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Handpicked statement ethnic wear in rich purple & soft pastel hues. Grab this week's curated favourite before stocks run out."
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Featured product (optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Custom deal image (overrides product image)"
+    },
+    {
+      "type": "text",
+      "id": "price_text",
+      "label": "Fallback price text",
+      "default": "₹2,499"
+    },
+    {
+      "type": "text",
+      "id": "compare_price_text",
+      "label": "Fallback compare-at price text",
+      "default": "₹3,999"
+    },
+    {
+      "type": "text",
+      "id": "save_text",
+      "label": "Fallback badge text",
+      "default": "Up to 35% Off"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "Countdown end date (YYYY-MM-DDTHH:MM:SS)",
+      "default": "2027-01-10T23:59:59"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Claim This Deal"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "policy_note",
+      "label": "Small policy note",
+      "default": "Prepaid orders only via Razorpay · No returns or exchanges."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 24,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 24,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "DRSHN Deal of the Week"
+    }
+  ]
+}
+{% endschema %}

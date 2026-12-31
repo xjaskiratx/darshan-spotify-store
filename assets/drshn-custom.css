@@ -1,0 +1,171 @@
+/* =========================================================
+   DRSHN — Custom Storefront Styles (Purple & Pastel Theme)
+   Inspired by Soch, Kalki, Biba editorial ethnic aesthetic
+   ========================================================= */
+
+:root {
+  --drshn-purple: #4E1F61;
+  --drshn-purple-deep: #3E154F;
+  --drshn-purple-mid: #6B2D82;
+  --drshn-pastel-lavender: #F3EBF8;
+  --drshn-pastel-lilac: #E6D6F2;
+  --drshn-pastel-blush: #F8ECF2;
+  --drshn-pastel-rose: #F3DCE8;
+  --drshn-gold: #B9935A;
+  --drshn-ivory: #FCF9FE;
+  --drshn-ink: #26172B;
+  --drshn-muted: #66516E;
+  --drshn-border: rgba(78, 31, 97, 0.14);
+}
+
+/* Announcement bar elegance */
+.announcement-bar__message {
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Brand wordmark & nav polish */
+.header__heading-link .h2 {
+  font-family: var(--font-heading-family);
+  letter-spacing: 0.22em;
+  font-weight: 600;
+  color: var(--drshn-purple-deep);
+}
+
+.header__menu-item {
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.header__menu-item:hover span,
+.header__active-menu-item {
+  color: var(--drshn-purple);
+  text-decoration-color: var(--drshn-gold);
+  text-underline-offset: 0.45rem;
+}
+
+/* Section headings */
+.drshn-eyebrow {
+  display: inline-block;
+  font-size: 1.15rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--drshn-purple-mid);
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.drshn-section-title {
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.8rem, 4vw, 4rem);
+  line-height: 1.15;
+  color: var(--drshn-purple-deep);
+  margin: 0 0 1rem;
+  font-weight: 500;
+}
+
+.drshn-section-subtitle {
+  font-size: 1.5rem;
+  color: var(--drshn-muted);
+  margin: 0 auto;
+  max-width: 56rem;
+  line-height: 1.6;
+}
+
+.drshn-divider {
+  width: 5.6rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--drshn-purple), var(--drshn-gold));
+  margin: 1.4rem auto 0;
+  border-radius: 99px;
+}
+
+/* Buttons polish */
+.drshn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1.3rem 2.8rem;
+  border-radius: 6px;
+  font-size: 1.3rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.drshn-btn--primary {
+  background-color: var(--drshn-purple);
+  color: #FFFFFF;
+}
+
+.drshn-btn--primary:hover {
+  background-color: var(--drshn-purple-deep);
+  transform: translateY(-1px);
+}
+
+.drshn-btn--pastel {
+  background-color: var(--drshn-pastel-rose);
+  color: var(--drshn-purple-deep);
+}
+
+.drshn-btn--pastel:hover {
+  background-color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.drshn-btn--outline {
+  background-color: transparent;
+  color: var(--drshn-purple);
+  border-color: var(--drshn-purple);
+}
+
+.drshn-btn--outline:hover {
+  background-color: var(--drshn-purple);
+  color: #FFFFFF;
+}
+
+/* Dawn featured collection polish */
+.collection__title .title {
+  font-family: var(--font-heading-family);
+  color: var(--drshn-purple-deep);
+  letter-spacing: 0.02em;
+}
+
+.card__heading a {
+  color: var(--drshn-ink);
+}
+
+.price--on-sale .price-item--sale {
+  color: var(--drshn-purple);
+  font-weight: 600;
+}
+
+/* Footer policy notice styling */
+.footer__blocks-wrapper .footer-block__heading {
+  font-family: var(--font-heading-family);
+  letter-spacing: 0.05em;
+}
+
+/* Smooth horizontal carousels */
+.drshn-scroll-row {
+  scrollbar-width: thin;
+  scrollbar-color: var(--drshn-pastel-lilac) transparent;
+}
+
+.drshn-scroll-row::-webkit-scrollbar {
+  height: 6px;
+}
+
+.drshn-scroll-row::-webkit-scrollbar-thumb {
+  background-color: var(--drshn-pastel-lilac);
+  border-radius: 99px;
+}

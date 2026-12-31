@@ -1,9 +1,15 @@
 {%- style -%}
   #drshn-deal-{{ section.id }} {
     padding: {{ section.settings.padding_top }}px 2.4rem {{ section.settings.padding_bottom }}px;
-    background: linear-gradient(135deg, #F8ECF2 0%, #F3EBF8 100%);
+    background-color: #F8ECF2;
     border-top: 1px solid rgba(78, 31, 97, 0.08);
     border-bottom: 1px solid rgba(78, 31, 97, 0.08);
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-deal__header {
+    text-align: center;
+    max-width: var(--page-width);
+    margin: 0 auto 4rem;
   }
 
   #drshn-deal-{{ section.id }} .drshn-deal__inner {
@@ -167,12 +173,13 @@
   data-end-date="{{ section.settings.end_date | escape }}"
 >
   <span id="drshn-deal-section" style="position:relative; top:-8rem; display:block;"></span>
+  <div class="drshn-deal__header">
+    <span class="drshn-eyebrow">{{ section.settings.eyebrow | escape }}</span>
+    <h2 class="drshn-section-title">{{ section.settings.section_heading | default: 'Deal of the Week' | escape }}</h2>
+    <div class="drshn-divider" aria-hidden="true"></div>
+  </div>
   <div class="drshn-deal__inner">
     <div class="drshn-deal__media">
-      {%- if section.settings.badge != blank -%}
-        <span class="drshn-deal__ribbon">{{ section.settings.badge | escape }}</span>
-      {%- endif -%}
-
       {%- assign deal_image = section.settings.image -%}
       {%- if deal_image == blank and section.settings.product != blank -%}
         {%- assign deal_image = section.settings.product.featured_image -%}
@@ -309,6 +316,12 @@
       "id": "eyebrow",
       "label": "Eyebrow label",
       "default": "Limited Time Offer"
+    },
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section heading",
+      "default": "Deal of the Week"
     },
     {
       "type": "text",

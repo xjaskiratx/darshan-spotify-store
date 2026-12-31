@@ -58,11 +58,11 @@
   background-image: linear-gradient(
     105deg,
     #78531E 0%,
-    #A97E36 32%,
-    #E9CD85 48%,
-    #FFF3CC 50%,
-    #E9CD85 52%,
-    #A97E36 68%,
+    #A97E36 36%,
+    #DFC178 48%,
+    #F0DFA9 50%,
+    #DFC178 52%,
+    #A97E36 64%,
     #78531E 100%
   );
   background-size: 260% 100%;
@@ -71,7 +71,7 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: drshn-gold-sweep 8.5s ease-in-out infinite;
+  animation: drshn-gold-sweep 22s ease-in-out infinite;
   line-height: 1.28;
   padding-bottom: 0.14em;
   display: block;
@@ -86,9 +86,9 @@
   background-image: linear-gradient(
     105deg,
     #CFA760 0%,
-    #ECD18C 34%,
-    #FFF7DC 50%,
-    #ECD18C 66%,
+    #E6CB86 38%,
+    #F4E6BE 50%,
+    #E6CB86 62%,
     #CFA760 100%
   );
   background-size: 260% 100%;
@@ -97,7 +97,7 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: drshn-gold-sweep 9.5s ease-in-out infinite;
+  animation: drshn-gold-sweep 26s ease-in-out infinite;
   line-height: 1.26;
   padding-bottom: 0.14em;
 }
@@ -183,15 +183,21 @@ button[type="submit"]:not(.drshn-icon-btn):not(.drawer__close) {
   align-items: center;
   justify-content: center;
   gap: 0.8rem;
-  padding: 1.3rem 3rem;
-  font-size: 1.25rem;
-  letter-spacing: 0.11em;
+  padding: 1.35rem 3.2rem;
+  font-size: 1.5rem;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
   box-shadow: 0 3px 10px rgba(62, 21, 79, 0.15);
+}
+
+.button {
+  font-size: 1.5rem !important;
+  font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
 .drshn-btn:hover,

@@ -336,7 +336,7 @@
         "collection": "all",
         "products_to_show": 8,
         "columns_desktop": 4,
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "full_width": false,
         "show_view_all": true,
         "view_all_style": "outline",
@@ -364,7 +364,7 @@
         "collection": "all",
         "products_to_show": 8,
         "columns_desktop": 4,
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "full_width": false,
         "show_view_all": true,
         "view_all_style": "outline",
@@ -392,7 +392,7 @@
         "collection": "all",
         "products_to_show": 8,
         "columns_desktop": 4,
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "full_width": false,
         "show_view_all": true,
         "view_all_style": "outline",
@@ -457,7 +457,7 @@
         "subtitle": "Tap any reel to watch our latest ethnic wear drapes, styling looks, and home collections directly on Instagram.",
         "instagram_profile_url": "https://www.instagram.com/darshantextile_market",
         "cta_label": "Follow @darshantextile_market",
-        "bg_color": "#F3EBF8",
+        "bg_color": "#FCF9FE",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -505,14 +505,13 @@
         "policy_4"
       ],
       "settings": {
-        "bg_color": "#FCF9FE",
+        "bg_color": "#F3EBF8",
         "padding_top": 52,
         "padding_bottom": 60
       }
     }
   },
   "order": [
-    "drshn_story_bubbles",
     "drshn_hero_carousel",
     "drshn_category_showcase",
     "drshn_deal_of_week",

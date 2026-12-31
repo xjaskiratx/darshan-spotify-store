@@ -224,49 +224,53 @@ button[type="submit"]:not(.drshn-icon-btn):not(.drawer__close) {
   transition: transform 100ms ease;
 }
 
-.drshn-btn--primary {
-  background-color: var(--drshn-purple);
-  color: #FFFFFF;
-}
-
-.drshn-btn--primary:hover {
-  background-color: var(--drshn-purple-dark);
-  color: #FFFFFF;
-}
-
-.drshn-btn--pastel {
-  background-color: var(--drshn-pastel-rose);
-  color: var(--drshn-purple-deep);
-}
-
-.drshn-btn--pastel:hover {
-  background-color: var(--drshn-pastel-rose-dark);
-  color: #2A0F36;
-}
-
+.drshn-btn--primary,
 .drshn-btn--outline {
   background-color: transparent;
-  color: var(--drshn-purple);
-  border-color: var(--drshn-purple);
+  color: var(--drshn-purple-deep);
+  border: 1.5px solid var(--drshn-purple);
   box-shadow: none;
 }
 
+.drshn-btn--primary:hover,
 .drshn-btn--outline:hover {
-  background-color: var(--drshn-purple-dark);
+  background-color: rgba(62, 21, 79, 0.12);
   border-color: var(--drshn-purple-dark);
+  color: var(--drshn-purple-dark);
+}
+
+.drshn-btn--pastel {
+  background-color: transparent;
+  color: #FAF5FC;
+  border: 1.5px solid rgba(244, 225, 172, 0.8);
+  box-shadow: none;
+}
+
+.drshn-btn--pastel:hover {
+  background-color: rgba(0, 0, 0, 0.28);
+  border-color: #F4E6BE;
   color: #FFFFFF;
 }
 
-/* Dawn standard button darkening on hover */
+/* Dawn standard buttons: clean uncolored outline pills */
+.button,
+.button--primary,
+.button--secondary,
+.shopify-payment-button__button {
+  background-color: transparent !important;
+  color: var(--drshn-purple-deep) !important;
+  border: 1.5px solid var(--drshn-purple) !important;
+  box-shadow: none !important;
+}
+
+.button:hover,
 .button--primary:hover,
-.button:not(.button--secondary):not(.button--tertiary):hover {
-  filter: brightness(0.84);
-}
-
-.button--secondary:hover {
-  background-color: var(--drshn-purple-dark);
-  color: #FFFFFF;
-  border-color: var(--drshn-purple-dark);
+.button--secondary:hover,
+.shopify-payment-button__button:hover {
+  background-color: rgba(62, 21, 79, 0.12) !important;
+  border-color: var(--drshn-purple-dark) !important;
+  color: var(--drshn-purple-dark) !important;
+  filter: none !important;
 }
 
 /* Global card / product image hover: smooth scale(1.05), zero slide */

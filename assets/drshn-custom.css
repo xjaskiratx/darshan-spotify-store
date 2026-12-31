@@ -366,8 +366,8 @@ button[type="submit"]:not(.drshn-icon-btn):not(.drawer__close) {
    ========================================================= */
 .collection slider-component .slider--desktop,
 .collection slider-component .slider--tablet {
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 5vw, #000 calc(100% - 5vw), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 5vw, #000 calc(100% - 5vw), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10vw, #000 calc(100% - 10vw), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 10vw, #000 calc(100% - 10vw), transparent 100%);
 }
 
 .collection .product-grid {
@@ -414,16 +414,29 @@ button[type="submit"]:not(.drshn-icon-btn):not(.drawer__close) {
 }
 
 /* =========================================================
-   SEAMLESS SECTION-TO-SECTION BACKGROUND FADES
+   SEAMLESS SECTION-TO-SECTION BACKGROUND FADES (NO BORDERS)
    ========================================================= */
-.shopify-section .collection.color-scheme-2 .gradient,
-.shopify-section .collection.color-scheme-2 {
-  background: linear-gradient(180deg, #F3EBF8 0%, #F3EBF8 calc(100% - 8rem), #FCF9FE 100%) !important;
+.shopify-section,
+.shopify-section > section,
+.shopify-section .gradient,
+.shopify-section .collection {
+  border-top: none !important;
+  border-bottom: none !important;
 }
 
-.shopify-section .collection.color-scheme-1 .gradient,
-.shopify-section .collection.color-scheme-1 {
-  background: linear-gradient(180deg, #FCF9FE 0%, #FCF9FE calc(100% - 8rem), #F3EBF8 100%) !important;
+.shopify-section > .color-scheme-2,
+.shopify-section > .color-scheme-2.gradient {
+  background: linear-gradient(180deg, #F3EBF8 0%, #F3EBF8 calc(100% - 10rem), #FCF9FE 100%) !important;
+}
+
+.shopify-section > .color-scheme-1,
+.shopify-section > .color-scheme-1.gradient {
+  background: linear-gradient(180deg, #FCF9FE 0%, #FCF9FE calc(100% - 10rem), #F3EBF8 100%) !important;
+}
+
+.shopify-section > .color-scheme-2 .collection,
+.shopify-section > .color-scheme-1 .collection {
+  background: transparent !important;
 }
 
 /* Smooth horizontal carousels */

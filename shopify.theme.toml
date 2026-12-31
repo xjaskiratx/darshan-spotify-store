@@ -1,0 +1,7 @@
+[environments.staging]
+store = "darshan-store-staging.myshopify.com"
+ignore = ["*.zip", ".git/**", "node_modules/**"]
+
+[environments.production]
+store = "wi111c-yx.myshopify.com"
+ignore = ["*.zip", ".git/**", "node_modules/**"]

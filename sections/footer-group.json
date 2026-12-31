@@ -2,52 +2,18 @@
   "name": "t:sections.footer.name",
   "type": "footer",
   "sections": {
-    "footer": {
-      "type": "footer",
-      "blocks": {
-        "brand_about": {
-          "type": "brand_information",
-          "settings": {
-            "show_social": true
-          }
-        },
-        "contact_block": {
-          "type": "text",
-          "settings": {
-            "heading": "Visit & Contact Us",
-            "subtext": "<p><strong>Phone:</strong> <a href=\"tel:+918390005001\">8390005001</a></p><p><strong>Address:</strong> Janta Raja Marg, Navin Nagar Rd, opp. IDBI and IDFC Bank, Vidhyanagar, Sangamner, Maharashtra 422605</p><p><strong>Instagram:</strong> <a href=\"https://www.instagram.com/darshantextile_market\" target=\"_blank\" rel=\"noopener\">@darshantextile_market</a></p>"
-          }
-        },
-        "policies_block": {
-          "type": "text",
-          "settings": {
-            "heading": "Store Policies",
-            "subtext": "<p>• <strong>No Returns &amp; No Exchange</strong> — All sales are final.</p><p>• <strong>Prepaid Orders Only</strong> — Cash on Delivery (COD) is not available.</p><p>• <strong>Secure Payments</strong> — Powered by Razorpay (UPI, Cards &amp; Netbanking).</p>"
-          }
-        }
-      },
-      "block_order": [
-        "brand_about",
-        "contact_block",
-        "policies_block"
-      ],
+    "drshn-footer": {
+      "type": "drshn-footer",
       "settings": {
-        "color_scheme": "scheme-3",
-        "newsletter_enable": true,
-        "newsletter_heading": "Join the DRSHN Circle for New Arrivals & Deals",
-        "enable_follow_on_shop": false,
-        "show_social": true,
-        "enable_country_selector": false,
-        "enable_language_selector": false,
-        "payment_enable": true,
-        "show_policy": true,
-        "margin_top": 0,
-        "padding_top": 52,
-        "padding_bottom": 40
+        "brand_name": "DRSHN",
+        "tagline": "Darshan Textile Market — Curated Indian Ethnic Wear for Men & Women, and Soft Pastel Home & Living.",
+        "phone": "8390005001",
+        "instagram_url": "https://www.instagram.com/darshantextile_market",
+        "address": "Janta Raja Marg, Navin Nagar Rd, opp. IDBI and IDFC Bank, Vidhyanagar, Sangamner, Maharashtra 422605"
       }
     }
   },
   "order": [
-    "footer"
+    "drshn-footer"
   ]
 }

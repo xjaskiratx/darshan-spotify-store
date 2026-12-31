@@ -58,27 +58,15 @@
         "enable_language_selector": false
       }
     },
-    "header": {
-      "type": "header",
+    "drshn-navbar": {
+      "type": "drshn-navbar",
       "settings": {
-        "color_scheme": "scheme-1",
-        "menu_color_scheme": "scheme-1",
-        "logo_position": "middle-left",
-        "menu": "main-menu",
-        "menu_type_desktop": "mega",
-        "sticky_header_type": "on-scroll-up",
-        "show_line_separator": true,
-        "enable_country_selector": false,
-        "enable_language_selector": false,
-        "mobile_logo_position": "center",
-        "margin_bottom": 0,
-        "padding_top": 18,
-        "padding_bottom": 18
+        "brand_name": "DRSHN"
       }
     }
   },
   "order": [
     "announcement-bar",
-    "header"
+    "drshn-navbar"
   ]
 }

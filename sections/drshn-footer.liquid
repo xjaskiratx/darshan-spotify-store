@@ -1,0 +1,376 @@
+{%- style -%}
+  .drshn-footer {
+    background: linear-gradient(155deg, #2D0E3B 0%, #3E154F 52%, #4E1F61 100%);
+    color: #F3EBF8;
+    border-top: 2px solid rgba(207, 167, 96, 0.45);
+    padding: 6rem 2.4rem 0;
+  }
+
+  .drshn-footer__inner {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr 1fr 1.4fr;
+    gap: 3.6rem;
+    padding-bottom: 4.8rem;
+  }
+
+  /* Flush-left Brand column: logo + name stacked below */
+  .drshn-footer__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .drshn-footer__logo-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+    text-decoration: none;
+    transform: scale(1);
+    transition: transform 200ms ease;
+  }
+
+  .drshn-footer__logo-link:hover {
+    transform: scale(1.05);
+    transition: transform 300ms ease;
+  }
+
+  .drshn-footer__logo-img {
+    width: 7.2rem;
+    height: 7.2rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #CFA760;
+  }
+
+  .drshn-footer__logo-mark {
+    width: 6.8rem;
+    height: 6.8rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #56236C 0%, #2A0F36 100%);
+    border: 2px solid #CFA760;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading-family);
+    font-size: 3.2rem;
+    color: #F4E1AC;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .drshn-footer__brand-name {
+    font-family: var(--font-heading-family);
+    font-size: 2.6rem;
+    letter-spacing: 0.22em;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.1;
+  }
+
+  .drshn-footer__tagline {
+    margin: 1.2rem 0 0;
+    font-size: 1.35rem;
+    line-height: 1.6;
+    color: rgba(243, 235, 248, 0.78);
+    max-width: 24rem;
+  }
+
+  /* Column headings */
+  .drshn-footer__heading {
+    font-family: var(--font-heading-family);
+    font-size: 1.85rem;
+    letter-spacing: 0.06em;
+    margin: 0 0 1.8rem;
+    font-weight: 600;
+    background-image: linear-gradient(105deg, #CFA760 0%, #F4E1AC 50%, #CFA760 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #E6C77E;
+  }
+
+  .drshn-footer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .drshn-footer__list a {
+    color: rgba(250, 245, 252, 0.86);
+    text-decoration: none;
+    font-size: 1.35rem;
+    line-height: 1.45;
+    display: inline-block;
+    transform: scale(1);
+    transform-origin: left center;
+    transition: transform 200ms ease, color 200ms ease;
+  }
+
+  .drshn-footer__list a:hover {
+    color: #F4E1AC;
+    transform: scale(1.05);
+    transition: transform 300ms ease, color 220ms ease;
+  }
+
+  /* Contact column */
+  .drshn-footer__contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    color: rgba(250, 245, 252, 0.88);
+    font-size: 1.35rem;
+    line-height: 1.55;
+    text-decoration: none;
+    margin-bottom: 1.3rem;
+  }
+
+  .drshn-footer__contact-icon {
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: rgba(207, 167, 96, 0.16);
+    border: 1px solid rgba(207, 167, 96, 0.4);
+    color: #F4E1AC;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.1rem;
+  }
+
+  a.drshn-footer__contact-item:hover {
+    color: #F4E1AC;
+  }
+
+  a.drshn-footer__contact-item:hover .drshn-footer__contact-icon {
+    background: rgba(207, 167, 96, 0.3);
+  }
+
+  /* Bottom bar */
+  .drshn-footer__bottom {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    border-top: 1px solid rgba(243, 235, 248, 0.14);
+    padding: 2rem 0 2.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.2rem;
+    font-size: 1.25rem;
+    color: rgba(243, 235, 248, 0.72);
+  }
+
+  .drshn-footer__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .drshn-footer__pill {
+    padding: 0.45rem 1.2rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(207, 167, 96, 0.38);
+    background: rgba(255, 255, 255, 0.05);
+    color: #F4E1AC;
+    font-size: 1.15rem;
+    letter-spacing: 0.05em;
+  }
+
+  @media screen and (max-width: 1099px) {
+    .drshn-footer__inner {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .drshn-footer__brand {
+      grid-column: span 3;
+      margin-bottom: 1rem;
+    }
+  }
+
+  @media screen and (max-width: 649px) {
+    .drshn-footer__inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .drshn-footer__brand {
+      grid-column: span 1;
+    }
+
+    .drshn-footer__bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+{%- endstyle -%}
+
+<footer class="drshn-footer" id="drshn-footer">
+  <div class="drshn-footer__inner">
+    <!-- Column 1: Flush-left Brand Logo + Name -->
+    <div class="drshn-footer__brand">
+      <a href="{{ routes.root_url }}" class="drshn-footer__logo-link">
+        {%- if section.settings.logo != blank -%}
+          {{
+            section.settings.logo
+            | image_url: width: 200
+            | image_tag: class: 'drshn-footer__logo-img', alt: section.settings.brand_name
+          }}
+        {%- else -%}
+          <span class="drshn-footer__logo-mark" aria-hidden="true">D</span>
+        {%- endif -%}
+        <span class="drshn-footer__brand-name drshn-gold-heading--light">{{ section.settings.brand_name | escape }}</span>
+      </a>
+      <p class="drshn-footer__tagline">
+        {{ section.settings.tagline | escape }}
+      </p>
+    </div>
+
+    <!-- Column 2: Shop -->
+    <div>
+      <h3 class="drshn-footer__heading">Shop</h3>
+      <ul class="drshn-footer__list">
+        <li><a href="/collections/women">Women</a></li>
+        <li><a href="/collections/sarees">Sarees</a></li>
+        <li><a href="/collections/kurti-sets">Kurti Sets</a></li>
+        <li><a href="/collections/co-ord-sets">Co-ord Sets</a></li>
+        <li><a href="/collections/men">Men</a></li>
+        <li><a href="/collections/kurta">Kurtas &amp; Modi Jackets</a></li>
+        <li><a href="/collections/home-and-living">Home &amp; Living</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Quick Links -->
+    <div>
+      <h3 class="drshn-footer__heading">Explore</h3>
+      <ul class="drshn-footer__list">
+        <li><a href="{{ routes.root_url }}">Home</a></li>
+        <li><a href="/collections/all">All Products</a></li>
+        <li><a href="/#drshn-deal-section">Deal of the Week</a></li>
+        <li><a href="/#drshn-reels-section">Instagram Reels</a></li>
+        <li><a href="{{ routes.search_url }}">Search Store</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 4: Policies -->
+    <div>
+      <h3 class="drshn-footer__heading">Policies</h3>
+      <ul class="drshn-footer__list">
+        <li><a href="/policies/refund-policy">No Returns &amp; Exchange</a></li>
+        <li><a href="/policies/shipping-policy">Prepaid Orders Only (No COD)</a></li>
+        <li><a href="/policies/privacy-policy">Privacy Policy</a></li>
+        <li><a href="/policies/terms-of-service">Terms of Service</a></li>
+        <li><a href="/pages/contact">Store Guidelines</a></li>
+      </ul>
+    </div>
+
+    <!-- Last Column: All Ways to Contact -->
+    <div>
+      <h3 class="drshn-footer__heading">Contact Us</h3>
+
+      <a href="tel:+918390005001" class="drshn-footer__contact-item">
+        <span class="drshn-footer__contact-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        </span>
+        <span>+91 {{ section.settings.phone | escape }}</span>
+      </a>
+
+      <a
+        href="https://wa.me/918390005001"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="drshn-footer__contact-item"
+      >
+        <span class="drshn-footer__contact-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </span>
+        <span>WhatsApp Styling &amp; Support</span>
+      </a>
+
+      <a
+        href="{{ section.settings.instagram_url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="drshn-footer__contact-item"
+      >
+        <span class="drshn-footer__contact-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </span>
+        <span>@darshantextile_market</span>
+      </a>
+
+      <div class="drshn-footer__contact-item">
+        <span class="drshn-footer__contact-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        </span>
+        <span>{{ section.settings.address | escape }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="drshn-footer__bottom">
+    <div>
+      &copy; {{ 'now' | date: '%Y' }} <strong>{{ section.settings.brand_name | escape }}</strong> &middot; Darshan Textile Market. All rights reserved.
+    </div>
+    <div class="drshn-footer__badges">
+      <span class="drshn-footer__pill">Prepaid Only · No COD</span>
+      <span class="drshn-footer__pill">Secured by Razorpay</span>
+      <span class="drshn-footer__pill">No Returns &amp; Exchange</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "DRSHN Footer",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Brand logo (optional)"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand name",
+      "default": "DRSHN"
+    },
+    {
+      "type": "textarea",
+      "id": "tagline",
+      "label": "Brand tagline",
+      "default": "Darshan Textile Market — Curated Indian Ethnic Wear for Men & Women, and Soft Pastel Home & Living."
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone number",
+      "default": "8390005001"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "textarea",
+      "id": "address",
+      "label": "Business address",
+      "default": "Janta Raja Marg, Navin Nagar Rd, opp. IDBI and IDFC Bank, Vidhyanagar, Sangamner, Maharashtra 422605"
+    }
+  ],
+  "presets": [
+    {
+      "name": "DRSHN Footer"
+    }
+  ]
+}
+{% endschema %}

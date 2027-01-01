@@ -50,16 +50,16 @@
     width: 6.8rem;
     height: 6.8rem;
     border-radius: 50%;
-    background: linear-gradient(135deg, #56236C 0%, #2A0F36 100%);
-    border: 2px solid #CFA760;
+    background: linear-gradient(135deg, var(--drshn-purple-mid) 0%, var(--drshn-purple-deep) 100%);
+    border: 2px solid var(--drshn-gold-bright);
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: var(--font-heading-family);
     font-size: 3.2rem;
-    color: #F4E1AC;
+    color: var(--drshn-gold-sheen);
     font-weight: 600;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 10px 26px rgba(12, 5, 28, 0.35);
   }
 
   .drshn-footer__brand-name {
@@ -103,20 +103,17 @@
   }
 
   .drshn-footer__list a {
-    color: rgba(250, 245, 252, 0.86);
+    color: rgba(250, 248, 254, 0.84);
     text-decoration: none;
     font-size: 1.35rem;
     line-height: 1.45;
     display: inline-block;
-    transform: scale(1);
-    transform-origin: left center;
-    transition: transform 200ms ease, color 200ms ease;
+    transition: transform 260ms var(--drshn-ease), color 220ms ease;
   }
 
   .drshn-footer__list a:hover {
-    color: #F4E1AC;
-    transform: scale(1.05);
-    transition: transform 300ms ease, color 220ms ease;
+    color: var(--drshn-gold-sheen);
+    transform: translateX(4px);
   }
 
   /* Contact column */

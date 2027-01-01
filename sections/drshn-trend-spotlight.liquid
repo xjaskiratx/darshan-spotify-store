@@ -1,7 +1,7 @@
 {%- style -%}
   #drshn-spot-{{ section.id }} {
     padding: {{ section.settings.padding_top }}px 2.4rem {{ section.settings.padding_bottom }}px;
-    background: linear-gradient(180deg, {{ section.settings.bg_color }} 0%, {{ section.settings.bg_color }} calc(100% - 8rem), #F3EBF8 100%);
+    background: linear-gradient(180deg var(--in-oklab), var(--drshn-ivory) 0%, var(--drshn-ivory) calc(100% - 9rem), var(--drshn-pastel-lavender) 100%);
   }
 
   #drshn-spot-{{ section.id }} .drshn-spot__inner {
@@ -9,29 +9,33 @@
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 2.4rem;
+    gap: 2.6rem;
   }
 
   #drshn-spot-{{ section.id }} .drshn-spot-card {
     position: relative;
-    border-radius: 16px;
+    border-radius: 18px;
     overflow: hidden;
-    min-height: 36rem;
-    padding: 3.6rem;
+    min-height: 38rem;
+    padding: 4rem;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    color: #FFFFFF;
+    color: #FAF8FE;
     text-decoration: none;
-    box-shadow: 0 14px 32px rgba(62, 21, 79, 0.12);
-    transform: scale(1);
-    transition: transform 200ms ease, box-shadow 200ms ease;
+    border: 1px solid rgba(230, 199, 126, 0.24);
+    box-shadow: var(--drshn-shadow-md);
+    transform: translateY(0);
+    transition:
+      transform 420ms var(--drshn-ease),
+      box-shadow 420ms var(--drshn-ease),
+      border-color 320ms ease;
   }
 
   #drshn-spot-{{ section.id }} .drshn-spot-card:hover {
-    transform: scale(1.05);
-    transition: transform 300ms ease, box-shadow 250ms ease;
-    box-shadow: 0 20px 42px rgba(62, 21, 79, 0.22);
+    transform: translateY(-5px);
+    border-color: rgba(230, 199, 126, 0.65);
+    box-shadow: var(--drshn-shadow-lg);
   }
 
   #drshn-spot-{{ section.id }} .drshn-spot-card__img {
@@ -41,12 +45,17 @@
     height: 100%;
     object-fit: cover;
     z-index: 0;
+    transition: transform 780ms var(--drshn-ease);
+  }
+
+  #drshn-spot-{{ section.id }} .drshn-spot-card:hover .drshn-spot-card__img {
+    transform: scale(1.06);
   }
 
   #drshn-spot-{{ section.id }} .drshn-spot-card__scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(44, 15, 58, 0.14) 15%, rgba(44, 15, 58, 0.86) 100%);
+    background: linear-gradient(180deg, rgba(22, 10, 46, 0.12) 15%, rgba(22, 10, 46, 0.86) 100%);
     z-index: 1;
   }
 
@@ -58,32 +67,33 @@
 
   #drshn-spot-{{ section.id }} .drshn-spot-card__tag {
     display: inline-block;
-    padding: 0.45rem 1.2rem;
-    border-radius: 99px;
-    background: rgba(243, 220, 232, 0.2);
-    border: 1px solid rgba(243, 220, 232, 0.5);
-    color: #F8ECF2;
-    font-size: 1.1rem;
-    letter-spacing: 0.16em;
+    padding: 0.45rem 1.3rem;
+    border-radius: 9999px;
+    background: rgba(245, 231, 193, 0.14);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(230, 199, 126, 0.48);
+    color: var(--drshn-gold-sheen);
+    font-size: 1.08rem;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     font-weight: 600;
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.3rem;
   }
 
   #drshn-spot-{{ section.id }} .drshn-spot-card__title {
     font-family: var(--font-heading-family);
-    font-size: clamp(2.6rem, 3vw, 3.4rem);
-    line-height: 1.24;
-    padding-bottom: 0.14em;
+    font-size: clamp(2.6rem, 3vw, 3.5rem);
+    line-height: 1.22;
+    padding-bottom: 0.12em;
     margin: 0 0 1rem;
     font-weight: 500;
   }
 
   #drshn-spot-{{ section.id }} .drshn-spot-card__text {
-    font-size: 1.45rem;
-    line-height: 1.55;
-    color: rgba(250, 245, 252, 0.9);
-    margin: 0 0 2rem;
+    font-size: 1.48rem;
+    line-height: 1.6;
+    color: rgba(250, 248, 254, 0.9);
+    margin: 0 0 2.2rem;
   }
 
   @media screen and (max-width: 989px) {
@@ -103,7 +113,7 @@
     {%- for block in section.blocks -%}
       <div
         class="drshn-spot-card"
-        style="background: {{ block.settings.fallback_gradient | default: 'linear-gradient(135deg, #3E154F 0%, #8E569E 100%)' }};"
+        style="background: {{ block.settings.fallback_gradient | default: 'linear-gradient(135deg, #1B0C38 0%, #5E35A3 100%)' }};"
         {{ block.shopify_attributes }}
       >
         {%- if block.settings.image != blank -%}
@@ -145,7 +155,7 @@
       "type": "color",
       "id": "bg_color",
       "label": "Background color",
-      "default": "#FCF9FE"
+      "default": "#FAF8FE"
     },
     {
       "type": "range",
@@ -212,7 +222,7 @@
           "type": "text",
           "id": "fallback_gradient",
           "label": "Fallback gradient",
-          "default": "linear-gradient(135deg, #4E1F61 0%, #9E68A6 100%)"
+          "default": "linear-gradient(135deg, #4E2C8E 0%, #A993DC 100%)"
         }
       ]
     }

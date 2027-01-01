@@ -1,0 +1,89 @@
+{
+  "sections": {
+    "hero": {
+      "type": "drshn-collection-hero",
+      "blocks": {
+        "tab_all": {
+          "type": "tab",
+          "settings": { "label": "All Home", "link": "/collections/home-and-living" }
+        },
+        "tab_blankets": {
+          "type": "tab",
+          "settings": { "label": "Blankets & Comforters", "link": "/collections/blankets-comforters" }
+        },
+        "tab_sheets": {
+          "type": "tab",
+          "settings": { "label": "Bed Sheets", "link": "/collections/bed-sheets" }
+        },
+        "tab_mats": {
+          "type": "tab",
+          "settings": { "label": "Door Mats & Runners", "link": "/collections/door-mats-runners" }
+        }
+      },
+      "block_order": ["tab_all", "tab_blankets", "tab_sheets", "tab_mats"],
+      "settings": {
+        "gradient": "linear-gradient(125deg, #24114A 0%, #5E35A3 56%, #9E85D4 100%)",
+        "eyebrow": "Home & Living",
+        "heading": "Soft Pastel Sanctuary",
+        "subtitle": "Plush Blankets & Comforters, breathable Bed Sheets, and statement Door Mats & Runners crafted to bring calm elegance into every room.",
+        "alignment": "left",
+        "padding_top": 76,
+        "padding_bottom": 64
+      }
+    },
+    "marquee": {
+      "type": "drshn-editorial-marquee",
+      "settings": {
+        "text": "Plush Blankets & Comforters | Breathable Bed Sheets | Artisanal Door Mats & Runners | Soft Pastel Hues | Prepaid via Razorpay | No Returns & Exchanges",
+        "speed": 36
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 16,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "columns_mobile": "2",
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
+    },
+    "story": {
+      "type": "drshn-editorial-banner",
+      "settings": {
+        "gradient": "linear-gradient(135deg, #3B1E73 0%, #9E85D4 100%)",
+        "flip": false,
+        "eyebrow": "Serene Living",
+        "heading": "Calm Textures for Every Season",
+        "text": "From cloud-soft comforters to finely finished bed sheets and entryway runners, each piece is selected for lasting softness and soothing colour.",
+        "highlights": "Generous sizing & plush hand-feel | Pastel & royal colour palettes | Thoughtful gifting essentials",
+        "button_label": "Shop Bed Sheets",
+        "button_link": "/collections/bed-sheets",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "policies": {
+      "type": "drshn-policy-strip",
+      "blocks": {
+        "p1": { "type": "item", "settings": { "icon": "prepaid", "title": "Prepaid Orders Only", "text": "Cash on Delivery (COD) is not available. All orders are prepaid." } },
+        "p2": { "type": "item", "settings": { "icon": "shield", "title": "Secure Razorpay Payments", "text": "Pay safely with UPI, cards, and netbanking via Razorpay." } },
+        "p3": { "type": "item", "settings": { "icon": "policy", "title": "No Returns & Exchange", "text": "All sales are final. Please review dimensions before ordering." } },
+        "p4": { "type": "item", "settings": { "icon": "store", "title": "Sangamner Flagship", "text": "Vidhyanagar, opp. IDBI & IDFC Bank · Call 8390005001." } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4"],
+      "settings": { "bg_color": "#F1ECFA", "padding_top": 48, "padding_bottom": 60 }
+    }
+  },
+  "order": ["hero", "marquee", "product-grid", "story", "policies"]
+}

@@ -1,7 +1,7 @@
 {%- style -%}
   #drshn-policies-{{ section.id }} {
     padding: {{ section.settings.padding_top }}px 2.4rem {{ section.settings.padding_bottom }}px;
-    background-color: {{ section.settings.bg_color }};
+    background: var(--drshn-pastel-lavender);
   }
 
   #drshn-policies-{{ section.id }} .drshn-policies__inner {
@@ -9,50 +9,61 @@
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
+    gap: 2.2rem;
   }
 
   #drshn-policies-{{ section.id }} .drshn-policy-card {
-    background: #FFFFFF;
-    border: 1px solid rgba(78, 31, 97, 0.1);
-    border-radius: 12px;
-    padding: 2.4rem 2rem;
+    background: var(--drshn-surface);
+    border: 1px solid var(--drshn-border);
+    border-radius: 16px;
+    padding: 2.6rem 2.2rem;
     text-align: center;
-    box-shadow: 0 8px 22px rgba(62, 21, 79, 0.04);
-    transform: scale(1);
-    transition: transform 200ms ease, box-shadow 200ms ease;
+    box-shadow: var(--drshn-shadow-sm);
+    transform: translateY(0);
+    transition:
+      transform 380ms var(--drshn-ease),
+      box-shadow 380ms var(--drshn-ease),
+      border-color 300ms ease;
   }
 
   #drshn-policies-{{ section.id }} .drshn-policy-card:hover {
-    transform: scale(1.05);
-    transition: transform 300ms ease, box-shadow 250ms ease;
-    box-shadow: 0 14px 30px rgba(62, 21, 79, 0.12);
+    transform: translateY(-4px);
+    border-color: var(--drshn-border-gold);
+    box-shadow: var(--drshn-shadow-md);
   }
 
   #drshn-policies-{{ section.id }} .drshn-policy-card__icon {
-    width: 4.8rem;
-    height: 4.8rem;
-    margin: 0 auto 1.4rem;
+    width: 5.2rem;
+    height: 5.2rem;
+    margin: 0 auto 1.6rem;
     border-radius: 50%;
-    background: #F3EBF8;
-    color: #4E1F61;
+    background: linear-gradient(135deg, var(--drshn-pastel-lavender) 0%, var(--drshn-pastel-rose) 100%);
+    border: 1px solid var(--drshn-border-gold);
+    color: var(--drshn-purple);
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background-color 280ms ease, color 280ms ease, transform 340ms var(--drshn-ease);
+  }
+
+  #drshn-policies-{{ section.id }} .drshn-policy-card:hover .drshn-policy-card__icon {
+    background: linear-gradient(135deg, var(--drshn-purple) 0%, var(--drshn-purple-dark) 100%);
+    color: var(--drshn-gold-sheen);
+    transform: scale(1.06);
   }
 
   #drshn-policies-{{ section.id }} .drshn-policy-card__title {
     font-family: var(--font-heading-family);
     font-size: 1.9rem;
-    color: #3E154F;
-    margin: 0 0 0.6rem;
+    color: var(--drshn-purple-dark);
+    margin: 0 0 0.65rem;
     font-weight: 600;
   }
 
   #drshn-policies-{{ section.id }} .drshn-policy-card__text {
     font-size: 1.35rem;
-    line-height: 1.55;
-    color: #66516E;
+    line-height: 1.58;
+    color: var(--drshn-muted);
     margin: 0;
   }
 
@@ -102,7 +113,7 @@
       "type": "color",
       "id": "bg_color",
       "label": "Background color",
-      "default": "#FCF9FE"
+      "default": "#FAF8FE"
     },
     {
       "type": "range",

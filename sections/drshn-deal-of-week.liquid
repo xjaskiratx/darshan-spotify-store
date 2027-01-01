@@ -1,13 +1,13 @@
 {%- style -%}
   #drshn-deal-{{ section.id }} {
     padding: {{ section.settings.padding_top }}px 2.4rem {{ section.settings.padding_bottom }}px;
-    background: linear-gradient(180deg, #F2EEF9 0%, #F2EEF9 calc(100% - 8rem), #EFEAF9 100%);
+    background: linear-gradient(180deg var(--in-oklab), var(--drshn-pastel-blush) 0%, var(--drshn-pastel-blush) calc(100% - 9rem), var(--drshn-pastel-lavender) 100%);
   }
 
   #drshn-deal-{{ section.id }} .drshn-deal__header {
     text-align: center;
     max-width: var(--page-width);
-    margin: 0 auto 4rem;
+    margin: 0 auto 4.2rem;
   }
 
   #drshn-deal-{{ section.id }} .drshn-deal__inner {
@@ -16,16 +16,17 @@
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
     gap: 4.8rem;
-    align-items: flex-start;
+    align-items: center;
   }
 
   #drshn-deal-{{ section.id }} .drshn-deal__media {
     position: relative;
-    border-radius: 16px;
+    border-radius: 18px;
     overflow: hidden;
     aspect-ratio: 4 / 3;
-    background: linear-gradient(135deg, #3E154F 0%, #7C3C91 65%, #D9B7D9 100%);
-    box-shadow: 0 20px 44px rgba(62, 21, 79, 0.16);
+    background: linear-gradient(135deg var(--in-oklab), var(--drshn-purple-deep) 0%, var(--drshn-purple) 55%, var(--drshn-purple-soft) 100%);
+    border: 1px solid var(--drshn-border-gold);
+    box-shadow: var(--drshn-shadow-lg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -35,24 +36,30 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 760ms var(--drshn-ease);
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-deal__media:hover .drshn-deal__img {
+    transform: scale(1.04);
   }
 
   #drshn-deal-{{ section.id }} .drshn-deal__placeholder {
     text-align: center;
-    color: #FAF5FC;
+    color: #FAF8FE;
     padding: 3rem;
   }
 
   #drshn-deal-{{ section.id }} .drshn-deal__placeholder-title {
     font-family: var(--font-heading-family);
-    font-size: 3.2rem;
+    font-size: 3.4rem;
+    letter-spacing: 0.2em;
     margin: 0 0 0.8rem;
-    color: #FFFFFF;
+    color: var(--drshn-gold-sheen);
   }
 
   #drshn-deal-{{ section.id }} .drshn-deal__placeholder-sub {
     font-size: 1.4rem;
-    opacity: 0.88;
+    opacity: 0.86;
     margin: 0;
   }
 
@@ -60,102 +67,115 @@
     position: absolute;
     top: 2rem;
     left: 2rem;
-    background: #3E154F;
-    color: #F8ECF2;
+    background: rgba(27, 12, 56, 0.82);
+    backdrop-filter: blur(8px);
+    color: var(--drshn-gold-sheen);
     padding: 0.65rem 1.4rem;
-    border-radius: 99px;
-    font-size: 1.2rem;
-    letter-spacing: 0.14em;
+    border-radius: 9999px;
+    font-size: 1.15rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    font-weight: 700;
-    border: 1px solid rgba(243, 220, 232, 0.4);
+    font-weight: 600;
+    border: 1px solid rgba(230, 199, 126, 0.48);
   }
 
   #drshn-deal-{{ section.id }} .drshn-deal__title {
     font-family: var(--font-heading-family);
     font-size: clamp(3rem, 4.2vw, 4.4rem);
-    line-height: 1.26;
-    padding-bottom: 0.14em;
+    line-height: 1.24;
+    padding-bottom: 0.12em;
     margin: 0.8rem 0 1.4rem;
     font-weight: 500;
   }
 
   #drshn-deal-{{ section.id }} .drshn-deal__desc {
     font-size: 1.55rem;
-    line-height: 1.7;
-    color: #513C59;
-    margin: 0 0 2rem;
+    line-height: 1.72;
+    color: var(--drshn-muted);
+    margin: 0 0 2.2rem;
   }
 
   #drshn-deal-{{ section.id }} .drshn-deal__pricing {
     display: flex;
     align-items: baseline;
-    gap: 1.2rem;
-    margin-bottom: 2.4rem;
+    gap: 1.25rem;
+    margin-bottom: 2.6rem;
   }
 
   #drshn-deal-{{ section.id }} .drshn-deal__price {
-    font-size: 2.8rem;
+    font-size: 3rem;
     font-weight: 700;
-    color: #4E1F61;
+    color: var(--drshn-purple-dark);
   }
 
   #drshn-deal-{{ section.id }} .drshn-deal__compare {
     font-size: 1.8rem;
-    color: #8E7597;
+    color: #7D6E96;
     text-decoration: line-through;
   }
 
   #drshn-deal-{{ section.id }} .drshn-deal__save {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 600;
-    padding: 0.35rem 1rem;
-    border-radius: 99px;
-    background: #4E1F61;
-    color: #FFFFFF;
-    letter-spacing: 0.08em;
+    padding: 0.4rem 1.15rem;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, var(--drshn-purple) 0%, var(--drshn-purple-dark) 100%);
+    color: var(--drshn-gold-sheen);
+    border: 1px solid rgba(230, 199, 126, 0.4);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
   #drshn-deal-{{ section.id }} .drshn-countdown {
     display: flex;
     gap: 1.2rem;
-    margin-bottom: 2.8rem;
+    margin-bottom: 3rem;
     flex-wrap: wrap;
   }
 
   #drshn-deal-{{ section.id }} .drshn-countdown__box {
-    min-width: 7.4rem;
-    padding: 1.2rem 1rem;
-    background: #FFFFFF;
-    border-radius: 10px;
+    min-width: 7.8rem;
+    padding: 1.35rem 1rem;
+    background: var(--drshn-surface);
+    border-radius: 14px;
     text-align: center;
-    border: 1px solid rgba(78, 31, 97, 0.14);
-    box-shadow: 0 6px 16px rgba(62, 21, 79, 0.06);
+    border: 1px solid var(--drshn-border-gold);
+    box-shadow: var(--drshn-shadow-sm);
+    transition: transform 280ms var(--drshn-ease), box-shadow 280ms var(--drshn-ease);
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-countdown__box:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--drshn-shadow-md);
   }
 
   #drshn-deal-{{ section.id }} .drshn-countdown__num {
     display: block;
     font-family: var(--font-heading-family);
-    font-size: 2.6rem;
+    font-size: 2.7rem;
     line-height: 1;
     font-weight: 600;
-    color: #3E154F;
+    font-variant-numeric: tabular-nums;
+    color: var(--drshn-purple-dark);
+  }
+
+  #drshn-deal-{{ section.id }} .drshn-countdown__box.is-tick .drshn-countdown__num {
+    color: var(--drshn-purple-mid);
   }
 
   #drshn-deal-{{ section.id }} .drshn-countdown__label {
     display: block;
-    margin-top: 0.45rem;
-    font-size: 1.05rem;
-    letter-spacing: 0.14em;
+    margin-top: 0.5rem;
+    font-size: 1.02rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #775C81;
+    color: var(--drshn-muted);
   }
 
   #drshn-deal-{{ section.id }} .drshn-deal__note {
-    margin-top: 1.4rem;
+    margin-top: 1.5rem;
     font-size: 1.25rem;
-    color: #6B5274;
+    color: var(--drshn-muted);
   }
 
   @media screen and (max-width: 989px) {

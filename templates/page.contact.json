@@ -1,25 +1,27 @@
 {
   "sections": {
-    "main": {
-      "type": "main-page",
+    "hero": {
+      "type": "drshn-collection-hero",
       "settings": {
-        "padding_top": 36,
-        "padding_bottom": 36
+        "gradient": "linear-gradient(125deg, #1B0C38 0%, #3B1E73 56%, #6A49A8 100%)",
+        "eyebrow": "Contact & Flagship",
+        "heading": "Visit & Connect With DRSHN",
+        "subtitle": "Speak directly with our Sangamner flagship team for sizing guidance, festive styling, fabric questions, and prepaid order support.",
+        "alignment": "center",
+        "padding_top": 76,
+        "padding_bottom": 64
       }
     },
-    "form": {
-      "type": "contact-form",
+    "concierge": {
+      "type": "drshn-contact-concierge",
       "settings": {
-        "heading": "",
-        "heading_size": "h1",
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "phone": "8390005001",
+        "instagram_url": "https://www.instagram.com/darshantextile_market",
+        "address": "Janta Raja Marg, Navin Nagar Rd, opp. IDBI and IDFC Bank, Vidhyanagar, Sangamner, Maharashtra 422605",
+        "form_heading": "Write to Us",
+        "form_subtext": "Our Sangamner flagship team is happy to help with sizing, festive styling, and prepaid order queries."
       }
     }
   },
-  "order": [
-    "main",
-    "form"
-  ]
+  "order": ["hero", "concierge"]
 }

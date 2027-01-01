@@ -1,0 +1,100 @@
+{%- style -%}
+  #drshn-marquee-{{ section.id }} {
+    overflow: hidden;
+    background: linear-gradient(90deg, var(--drshn-purple-deep) 0%, var(--drshn-purple-dark) 50%, var(--drshn-purple-deep) 100%);
+    border-top: 1px solid rgba(230, 199, 126, 0.28);
+    border-bottom: 1px solid rgba(230, 199, 126, 0.28);
+    padding: 1.25rem 0;
+  }
+
+  #drshn-marquee-{{ section.id }} .drshn-mq__track {
+    display: flex;
+    width: max-content;
+    gap: 3.4rem;
+    align-items: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #drshn-marquee-{{ section.id }} .drshn-mq__track {
+      animation: drshn-marquee-scroll {{ section.settings.speed }}s linear infinite;
+    }
+
+    #drshn-marquee-{{ section.id }}:hover .drshn-mq__track {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes drshn-marquee-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  #drshn-marquee-{{ section.id }} .drshn-mq__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 3.4rem;
+    white-space: nowrap;
+    font-size: 1.18rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--drshn-gold-sheen);
+  }
+
+  #drshn-marquee-{{ section.id }} .drshn-mq__gem {
+    width: 6px;
+    height: 6px;
+    background: var(--drshn-gold-bright);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+{%- endstyle -%}
+
+<section id="drshn-marquee-{{ section.id }}" aria-label="Brand highlights">
+  <div class="drshn-mq__track">
+    {%- assign phrases = section.settings.text | split: '|' -%}
+    {%- for copy in (1..2) -%}
+      {%- for phrase in phrases -%}
+        {%- assign clean = phrase | strip -%}
+        {%- if clean != blank -%}
+          <span class="drshn-mq__item"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+            <span>{{ clean }}</span>
+            <span class="drshn-mq__gem" aria-hidden="true"></span>
+          </span>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "DRSHN Editorial Marquee",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Highlights (separate with |)",
+      "default": "Curated Indian Ethnic Wear | Royal Indigo & Pastel Edits | Prepaid Orders Only via Razorpay | Sangamner Flagship Store | No Returns & Exchanges"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 18,
+      "max": 60,
+      "step": 2,
+      "unit": "s",
+      "label": "Loop duration",
+      "default": 34
+    }
+  ],
+  "presets": [
+    {
+      "name": "DRSHN Editorial Marquee"
+    }
+  ]
+}
+{% endschema %}

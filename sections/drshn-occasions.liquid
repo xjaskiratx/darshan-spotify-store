@@ -1,7 +1,7 @@
 {%- style -%}
   #drshn-occ-{{ section.id }} {
     padding: {{ section.settings.padding_top }}px 2.4rem {{ section.settings.padding_bottom }}px;
-    background: linear-gradient(180deg, {{ section.settings.bg_color }} 0%, {{ section.settings.bg_color }} calc(100% - 8rem), #FCF9FE 100%);
+    background: linear-gradient(180deg var(--in-oklab), var(--drshn-pastel-lavender) 0%, var(--drshn-pastel-lavender) calc(100% - 9rem), var(--drshn-ivory) 100%);
   }
 
   #drshn-occ-{{ section.id }} .drshn-occ__inner {
@@ -11,13 +11,13 @@
 
   #drshn-occ-{{ section.id }} .drshn-occ__header {
     text-align: center;
-    margin-bottom: 3.8rem;
+    margin-bottom: 4rem;
   }
 
   #drshn-occ-{{ section.id }} .drshn-occ__grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
+    gap: 2.2rem;
   }
 
   #drshn-occ-{{ section.id }} .drshn-occ-card {
@@ -25,20 +25,24 @@
     display: flex;
     align-items: flex-end;
     aspect-ratio: 3 / 4;
-    border-radius: 14px;
+    border-radius: 16px;
     overflow: hidden;
     text-decoration: none;
-    padding: 2.2rem;
-    color: #FFFFFF;
-    box-shadow: 0 10px 26px rgba(62, 21, 79, 0.12);
-    transform: scale(1);
-    transition: transform 200ms ease, box-shadow 200ms ease;
+    padding: 2.4rem;
+    color: #FAF8FE;
+    border: 1px solid rgba(230, 199, 126, 0.2);
+    box-shadow: var(--drshn-shadow-md);
+    transform: translateY(0);
+    transition:
+      transform 420ms var(--drshn-ease),
+      box-shadow 420ms var(--drshn-ease),
+      border-color 320ms ease;
   }
 
   #drshn-occ-{{ section.id }} .drshn-occ-card:hover {
-    transform: scale(1.05);
-    transition: transform 300ms ease, box-shadow 250ms ease;
-    box-shadow: 0 18px 38px rgba(62, 21, 79, 0.22);
+    transform: translateY(-5px);
+    border-color: rgba(230, 199, 126, 0.62);
+    box-shadow: var(--drshn-shadow-lg);
   }
 
   #drshn-occ-{{ section.id }} .drshn-occ-card__img {
@@ -48,12 +52,17 @@
     height: 100%;
     object-fit: cover;
     z-index: 0;
+    transition: transform 780ms var(--drshn-ease);
+  }
+
+  #drshn-occ-{{ section.id }} .drshn-occ-card:hover .drshn-occ-card__img {
+    transform: scale(1.06);
   }
 
   #drshn-occ-{{ section.id }} .drshn-occ-card__scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(44, 15, 58, 0.08) 30%, rgba(44, 15, 58, 0.86) 100%);
+    background: linear-gradient(180deg, rgba(22, 10, 46, 0.06) 28%, rgba(22, 10, 46, 0.86) 100%);
     z-index: 1;
   }
 
@@ -64,31 +73,38 @@
 
   #drshn-occ-{{ section.id }} .drshn-occ-card__kicker {
     display: block;
-    font-size: 1.1rem;
-    letter-spacing: 0.18em;
+    font-size: 1.08rem;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #F3DCE8;
+    color: var(--drshn-gold-sheen);
     font-weight: 600;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.45rem;
   }
 
   #drshn-occ-{{ section.id }} .drshn-occ-card__title {
     font-family: var(--font-heading-family);
-    font-size: 2.3rem;
+    font-size: 2.35rem;
     line-height: 1.24;
-    padding-bottom: 0.12em;
-    margin: 0 0 0.8rem;
+    padding-bottom: 0.1em;
+    margin: 0 0 0.85rem;
     font-weight: 500;
   }
 
   #drshn-occ-{{ section.id }} .drshn-occ-card__cta {
-    font-size: 1.15rem;
-    letter-spacing: 0.12em;
+    display: inline-block;
+    font-size: 1.14rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #F8ECF2;
+    color: var(--drshn-gold-sheen);
     font-weight: 600;
-    border-bottom: 1px solid rgba(248, 236, 242, 0.55);
+    border-bottom: 1px solid rgba(230, 199, 126, 0.52);
     padding-bottom: 0.25rem;
+    transition: border-color 220ms ease, letter-spacing 280ms var(--drshn-ease);
+  }
+
+  #drshn-occ-{{ section.id }} .drshn-occ-card:hover .drshn-occ-card__cta {
+    border-bottom-color: var(--drshn-gold-bright);
+    letter-spacing: 0.18em;
   }
 
   @media screen and (max-width: 989px) {
@@ -126,7 +142,7 @@
         <a
           href="{{ block.settings.link | default: routes.collections_url }}"
           class="drshn-occ-card"
-          style="background: {{ block.settings.fallback_gradient | default: 'linear-gradient(155deg, #3E154F 0%, #8E569E 100%)' }};"
+          style="background: {{ block.settings.fallback_gradient | default: 'linear-gradient(155deg, #24114A 0%, #5E35A3 100%)' }};"
           {{ block.shopify_attributes }}
         >
           {%- if block.settings.image != blank -%}
@@ -182,7 +198,7 @@
       "type": "color",
       "id": "bg_color",
       "label": "Background color",
-      "default": "#F3EBF8"
+      "default": "#F1ECFA"
     },
     {
       "type": "range",
@@ -238,7 +254,7 @@
           "type": "text",
           "id": "fallback_gradient",
           "label": "Fallback gradient",
-          "default": "linear-gradient(155deg, #3E154F 0%, #8E569E 100%)"
+          "default": "linear-gradient(155deg, #24114A 0%, #5E35A3 100%)"
         },
         {
           "type": "url",

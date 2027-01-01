@@ -2,12 +2,12 @@
   #drshn-hero-{{ section.id }} {
     position: relative;
     overflow: hidden;
-    background: #3E154F;
+    background: var(--drshn-purple-deep);
   }
 
   #drshn-hero-{{ section.id }} .drshn-hero__track {
     display: flex;
-    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 820ms var(--drshn-ease);
     will-change: transform;
   }
 
@@ -28,6 +28,14 @@
     object-fit: cover;
     object-position: center;
     z-index: 0;
+    transform: scale(1.06);
+    transition: transform 7s ease-out;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #drshn-hero-{{ section.id }} .drshn-hero__slide.is-active .drshn-hero__bg-img {
+      transform: scale(1);
+    }
   }
 
   #drshn-hero-{{ section.id }} .drshn-hero__overlay {
@@ -41,10 +49,22 @@
     position: absolute;
     right: -6%;
     top: -18%;
-    width: 52rem;
-    height: 52rem;
+    width: 54rem;
+    height: 54rem;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(243, 220, 232, 0.22) 0%, rgba(185, 147, 90, 0.08) 48%, transparent 72%);
+    background: radial-gradient(circle, rgba(230, 199, 126, 0.2) 0%, rgba(126, 87, 194, 0.14) 46%, transparent 72%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__decorative--secondary {
+    position: absolute;
+    left: -10%;
+    bottom: -30%;
+    width: 44rem;
+    height: 44rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(156, 126, 216, 0.18) 0%, transparent 70%);
     z-index: 1;
     pointer-events: none;
   }
@@ -59,8 +79,8 @@
   }
 
   #drshn-hero-{{ section.id }} .drshn-hero__content {
-    max-width: 60rem;
-    color: #FAF5FC;
+    max-width: 62rem;
+    color: #FAF8FE;
   }
 
   #drshn-hero-{{ section.id }} .drshn-hero__content--center {
@@ -71,14 +91,15 @@
   #drshn-hero-{{ section.id }} .drshn-hero__badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.55rem 1.4rem;
-    border-radius: 99px;
-    background: rgba(243, 220, 232, 0.16);
-    border: 1px solid rgba(243, 220, 232, 0.42);
-    color: #F8ECF2;
-    font-size: 1.15rem;
-    letter-spacing: 0.18em;
+    gap: 0.7rem;
+    padding: 0.55rem 1.45rem;
+    border-radius: 9999px;
+    background: rgba(245, 231, 193, 0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(230, 199, 126, 0.45);
+    color: var(--drshn-gold-sheen);
+    font-size: 1.12rem;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     font-weight: 600;
     margin-bottom: 1.8rem;
@@ -87,8 +108,8 @@
   #drshn-hero-{{ section.id }} .drshn-hero__heading {
     font-family: var(--font-heading-family);
     font-size: clamp(3.4rem, 5.8vw, 5.8rem);
-    line-height: 1.24;
-    padding-bottom: 0.16em;
+    line-height: 1.2;
+    padding-bottom: 0.14em;
     margin: 0 0 1.4rem;
     font-weight: 500;
   }
@@ -96,9 +117,9 @@
   #drshn-hero-{{ section.id }} .drshn-hero__text {
     font-size: clamp(1.5rem, 1.8vw, 1.8rem);
     line-height: 1.65;
-    color: rgba(250, 245, 252, 0.9);
+    color: rgba(250, 248, 254, 0.9);
     margin: 0 0 2.8rem;
-    max-width: 50rem;
+    max-width: 52rem;
   }
 
   #drshn-hero-{{ section.id }} .drshn-hero__content--center .drshn-hero__text {
@@ -109,7 +130,43 @@
   #drshn-hero-{{ section.id }} .drshn-hero__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.2rem;
+    gap: 1.3rem;
+  }
+
+  /* Staggered hero content entrance per active slide */
+  @media (prefers-reduced-motion: no-preference) {
+    #drshn-hero-{{ section.id }} .drshn-hero__badge,
+    #drshn-hero-{{ section.id }} .drshn-hero__heading,
+    #drshn-hero-{{ section.id }} .drshn-hero__text,
+    #drshn-hero-{{ section.id }} .drshn-hero__actions {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 620ms var(--drshn-ease), transform 680ms var(--drshn-ease);
+    }
+
+    #drshn-hero-{{ section.id }} .drshn-hero__slide.is-active .drshn-hero__badge {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 80ms;
+    }
+
+    #drshn-hero-{{ section.id }} .drshn-hero__slide.is-active .drshn-hero__heading {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 160ms;
+    }
+
+    #drshn-hero-{{ section.id }} .drshn-hero__slide.is-active .drshn-hero__text {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 260ms;
+    }
+
+    #drshn-hero-{{ section.id }} .drshn-hero__slide.is-active .drshn-hero__actions {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 360ms;
+    }
   }
 
   #drshn-hero-{{ section.id }} .drshn-hero__content--center .drshn-hero__actions {
@@ -118,13 +175,14 @@
 
   #drshn-hero-{{ section.id }} .drshn-hero__btn-ghost {
     background: transparent;
-    color: #FFFFFF;
-    border-color: rgba(255, 255, 255, 0.65);
+    color: #FAF8FE;
+    border-color: rgba(250, 248, 254, 0.55);
   }
 
   #drshn-hero-{{ section.id }} .drshn-hero__btn-ghost:hover {
-    background: rgba(42, 13, 53, 0.55);
-    border-color: #FFFFFF;
+    background: rgba(250, 248, 254, 0.14);
+    border-color: var(--drshn-gold-bright);
+    color: var(--drshn-gold-sheen);
   }
 
   #drshn-hero-{{ section.id }} .drshn-hero__arrow {
@@ -132,58 +190,119 @@
     top: 50%;
     transform: translateY(-50%);
     z-index: 4;
-    width: 4.4rem;
-    height: 4.4rem;
+    width: 4.6rem;
+    height: 4.6rem;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    background: rgba(62, 21, 79, 0.45);
-    color: #FFFFFF;
+    border: 1px solid rgba(230, 199, 126, 0.42);
+    background: rgba(27, 12, 56, 0.42);
+    color: var(--drshn-gold-sheen);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    backdrop-filter: blur(6px);
-    transition: background-color 200ms ease, transform 200ms ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background-color 240ms ease, border-color 240ms ease, transform 280ms var(--drshn-ease);
   }
 
   #drshn-hero-{{ section.id }} .drshn-hero__arrow:hover {
-    background: rgba(42, 13, 53, 0.92);
-    transform: translateY(-50%) scale(1.05);
-    transition: background-color 220ms ease, transform 300ms ease;
+    background: rgba(27, 12, 56, 0.88);
+    border-color: var(--drshn-gold-bright);
+    transform: translateY(-50%) scale(1.06);
   }
 
   #drshn-hero-{{ section.id }} .drshn-hero__arrow--prev {
-    left: 2rem;
+    left: 2.2rem;
   }
 
   #drshn-hero-{{ section.id }} .drshn-hero__arrow--next {
-    right: 2rem;
+    right: 2.2rem;
   }
 
-  #drshn-hero-{{ section.id }} .drshn-hero__dots {
+  #drshn-hero-{{ section.id }} .drshn-hero__controls {
     position: absolute;
     bottom: 2.2rem;
     left: 50%;
     transform: translateX(-50%);
     z-index: 4;
     display: flex;
-    gap: 1rem;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 0.65rem 1.3rem;
+    border-radius: 9999px;
+    background: rgba(27, 12, 56, 0.36);
+    border: 1px solid rgba(230, 199, 126, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__dots {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
   }
 
   #drshn-hero-{{ section.id }} .drshn-hero__dot {
-    width: 1rem;
-    height: 1rem;
+    position: relative;
+    overflow: hidden;
+    width: 0.9rem;
+    height: 0.9rem;
     border-radius: 99px;
     border: none;
     padding: 0;
     cursor: pointer;
-    background: rgba(255, 255, 255, 0.4);
-    transition: width 0.25s ease, background-color 0.25s ease;
+    background: rgba(250, 248, 254, 0.38);
+    transition: width 320ms var(--drshn-ease), background-color 260ms ease;
   }
 
   #drshn-hero-{{ section.id }} .drshn-hero__dot.is-active {
-    width: 3rem;
-    background: #F3DCE8;
+    width: 3.4rem;
+    background: rgba(230, 199, 126, 0.32);
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__dot.is-active::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--drshn-gold-bright), var(--drshn-gold-sheen));
+    transform-origin: left;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #drshn-hero-{{ section.id }}:not(.is-paused) .drshn-hero__dot.is-active::after {
+      animation: drshn-dot-progress var(--drshn-hero-duration, 5000ms) linear forwards;
+    }
+  }
+
+  @keyframes drshn-dot-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__pause {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--drshn-gold-sheen);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    opacity: 0.85;
+    transition: opacity 200ms ease, background-color 200ms ease;
+  }
+
+  #drshn-hero-{{ section.id }} .drshn-hero__pause:hover {
+    opacity: 1;
+    background: rgba(245, 231, 193, 0.16);
   }
 
   @media screen and (max-width: 749px) {
@@ -204,15 +323,16 @@
 <section
   id="drshn-hero-{{ section.id }}"
   class="drshn-hero"
+  style="--drshn-hero-duration: {{ section.settings.autoplay_speed | times: 1000 }}ms;"
   aria-label="{{ section.settings.accessibility_label | escape }}"
   data-autoplay="{{ section.settings.autoplay }}"
   data-interval="{{ section.settings.autoplay_speed | times: 1000 }}"
 >
   <div class="drshn-hero__track" data-hero-track>
     {%- for block in section.blocks -%}
-      {%- assign grad = block.settings.fallback_gradient | default: 'linear-gradient(125deg, #3E154F 0%, #6B2D82 55%, #A66E9E 100%)' -%}
+      {%- assign grad = block.settings.fallback_gradient | default: 'linear-gradient(125deg, #1B0C38 0%, #3B1E73 55%, #7E57C2 100%)' -%}
       <div
-        class="drshn-hero__slide"
+        class="drshn-hero__slide{% if forloop.first %} is-active{% endif %}"
         style="background: {{ grad }};"
         {{ block.shopify_attributes }}
       >
@@ -231,12 +351,16 @@
 
         <div
           class="drshn-hero__overlay"
-          style="background: linear-gradient(95deg, rgba(42, 13, 53, {{ block.settings.overlay_opacity | divided_by: 100.0 }}) 0%, rgba(62, 21, 79, {{ block.settings.overlay_opacity | times: 0.65 | divided_by: 100.0 }}) 55%, rgba(62, 21, 79, 0.18) 100%);"
+          style="background: linear-gradient(95deg, rgba(22, 10, 46, {{ block.settings.overlay_opacity | divided_by: 100.0 }}) 0%, rgba(36, 17, 74, {{ block.settings.overlay_opacity | times: 0.65 | divided_by: 100.0 }}) 55%, rgba(36, 17, 74, 0.16) 100%);"
         ></div>
         <div class="drshn-hero__decorative" aria-hidden="true"></div>
+        <div class="drshn-hero__decorative--secondary" aria-hidden="true"></div>
 
         <div class="drshn-hero__inner">
           <div class="drshn-hero__content{% if block.settings.alignment == 'center' %} drshn-hero__content--center{% endif %}">
+            {%- if block.settings.badge != blank -%}
+              <span class="drshn-hero__badge">{{ block.settings.badge | escape }}</span>
+            {%- endif -%}
             {%- if block.settings.heading != blank -%}
               <h1 class="drshn-hero__heading">{{ block.settings.heading | escape }}</h1>
             {%- endif -%}
@@ -275,15 +399,28 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
     </button>
 
-    <div class="drshn-hero__dots" role="tablist" aria-label="Slides">
-      {%- for block in section.blocks -%}
+    <div class="drshn-hero__controls">
+      <div class="drshn-hero__dots" role="tablist" aria-label="Slides">
+        {%- for block in section.blocks -%}
+          <button
+            type="button"
+            class="drshn-hero__dot{% if forloop.first %} is-active{% endif %}"
+            data-hero-dot="{{ forloop.index0 }}"
+            aria-label="Go to slide {{ forloop.index }}"
+          ></button>
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.autoplay -%}
         <button
           type="button"
-          class="drshn-hero__dot{% if forloop.first %} is-active{% endif %}"
-          data-hero-dot="{{ forloop.index0 }}"
-          aria-label="Go to slide {{ forloop.index }}"
-        ></button>
-      {%- endfor -%}
+          class="drshn-hero__pause"
+          data-hero-pause
+          aria-label="Pause slideshow"
+        >
+          <svg data-icon-pause width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+          <svg data-icon-play width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </button>
+      {%- endif -%}
     </div>
   {%- endif -%}
 </section>
@@ -293,31 +430,61 @@
     const root = document.getElementById('drshn-hero-{{ section.id }}');
     if (!root) return;
     const track = root.querySelector('[data-hero-track]');
+    const slides = Array.from(root.querySelectorAll('.drshn-hero__slide'));
     const dots = Array.from(root.querySelectorAll('[data-hero-dot]'));
     const prevBtn = root.querySelector('[data-hero-prev]');
     const nextBtn = root.querySelector('[data-hero-next]');
+    const pauseBtn = root.querySelector('[data-hero-pause]');
+    const pauseIcon = root.querySelector('[data-icon-pause]');
+    const playIcon = root.querySelector('[data-icon-play]');
     const total = dots.length;
     if (total <= 1 || !track) return;
 
     let current = 0;
     let timer = null;
+    let userPaused = false;
     let startX = 0;
 
     function goTo(index) {
       current = (index + total) % total;
       track.style.transform = `translateX(-${current * 100}%)`;
-      dots.forEach((dot, i) => dot.classList.toggle('is-active', i === current));
+      slides.forEach((slide, i) => slide.classList.toggle('is-active', i === current));
+      dots.forEach((dot, i) => {
+        dot.classList.remove('is-active');
+        if (i === current) {
+          void dot.offsetWidth;
+          dot.classList.add('is-active');
+        }
+      });
     }
 
     function startAuto() {
-      if (root.dataset.autoplay !== 'true') return;
+      if (root.dataset.autoplay !== 'true' || userPaused) return;
       stopAuto();
-      timer = setInterval(() => goTo(current + 1), Number(root.dataset.interval) || 5500);
+      root.classList.remove('is-paused');
+      timer = setInterval(() => goTo(current + 1), Number(root.dataset.interval) || 5000);
     }
 
     function stopAuto() {
       if (timer) clearInterval(timer);
+      timer = null;
+      root.classList.add('is-paused');
     }
+
+    pauseBtn?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      if (userPaused) {
+        stopAuto();
+        pauseBtn.setAttribute('aria-label', 'Play slideshow');
+        if (pauseIcon) pauseIcon.hidden = true;
+        if (playIcon) playIcon.hidden = false;
+      } else {
+        pauseBtn.setAttribute('aria-label', 'Pause slideshow');
+        if (pauseIcon) pauseIcon.hidden = false;
+        if (playIcon) playIcon.hidden = true;
+        startAuto();
+      }
+    });
 
     prevBtn?.addEventListener('click', () => { goTo(current - 1); startAuto(); });
     nextBtn?.addEventListener('click', () => { goTo(current + 1); startAuto(); });
@@ -399,7 +566,7 @@
           "type": "text",
           "id": "fallback_gradient",
           "label": "Fallback gradient (when no image uploaded)",
-          "default": "linear-gradient(125deg, #3E154F 0%, #6B2D82 55%, #A66E9E 100%)"
+          "default": "linear-gradient(125deg, #1B0C38 0%, #3B1E73 55%, #7E57C2 100%)"
         },
         {
           "type": "range",
@@ -488,7 +655,7 @@
         {
           "type": "slide",
           "settings": {
-            "fallback_gradient": "linear-gradient(125deg, #4E1F61 0%, #7C4487 55%, #C89EC4 100%)",
+            "fallback_gradient": "linear-gradient(125deg, #24114A 0%, #4E2C8E 55%, #9C7ED8 100%)",
             "badge": "DRSHN · Home & Living",
             "heading": "Soft Pastel Comfort at Home",
             "subheading": "Plush Blankets & Comforters, crisp Bed Sheets, and artisanal Door Mats & Runners."

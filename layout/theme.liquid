@@ -323,6 +323,7 @@
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+    <div class="drshn-nav-progress" id="drshn-nav-progress" aria-hidden="true"></div>
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
@@ -371,14 +372,23 @@
           });
         }
 
-        // Pronounced slide-and-fade scroll reveal
+        // Staggered slide-and-fade scroll reveal for sections & card grids
         function wireReveals() {
           const targets = Array.from(
             document.querySelectorAll('main .shopify-section:not(:first-child)')
           );
           if (!targets.length) return;
 
-          targets.forEach((el) => el.classList.add('drshn-reveal'));
+          targets.forEach((el) => {
+            el.classList.add('drshn-reveal');
+            const items = el.querySelectorAll(
+              '.drshn-cat-card, .drshn-occ-card, .drshn-spot-card, .drshn-reel-card, .drshn-policy-card, .drshn-countdown__box, .drshn-ct__card, .product-grid .grid__item'
+            );
+            items.forEach((item, idx) => {
+              item.classList.add('drshn-stagger-item');
+              item.style.setProperty('--drshn-delay', `${Math.min(idx, 7) * 65}ms`);
+            });
+          });
 
           if (!('IntersectionObserver' in window)) {
             targets.forEach((el) => el.classList.add('is-revealed'));
@@ -394,7 +404,7 @@
                 }
               });
             },
-            { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+            { threshold: 0.06, rootMargin: '0px 0px -36px 0px' }
           );
 
           targets.forEach((el) => io.observe(el));
@@ -416,6 +426,35 @@
         } else {
           wireSkeletons();
           wireReveals();
+        }
+
+        // Gold top progress bar for smooth internal page navigation
+        const progress = document.getElementById('drshn-nav-progress');
+        if (progress) {
+          document.addEventListener('click', (e) => {
+            const link = e.target.closest('a[href]');
+            if (!link) return;
+            const href = link.getAttribute('href') || '';
+            if (
+              link.target === '_blank' ||
+              href.startsWith('#') ||
+              href.startsWith('tel:') ||
+              href.startsWith('mailto:') ||
+              href.startsWith('javascript:') ||
+              e.metaKey || e.ctrlKey || e.shiftKey || e.altKey
+            ) return;
+            try {
+              const url = new URL(href, window.location.origin);
+              if (url.origin !== window.location.origin || url.href === window.location.href) return;
+              progress.classList.remove('is-done');
+              progress.classList.add('is-active');
+            } catch (_) {}
+          });
+
+          window.addEventListener('pageshow', () => {
+            progress.classList.remove('is-active');
+            progress.classList.add('is-done');
+          });
         }
       })();
     </script>

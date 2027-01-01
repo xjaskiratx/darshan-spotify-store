@@ -68,7 +68,7 @@
         "cat_women": {
           "type": "category",
           "settings": {
-            "fallback_gradient": "linear-gradient(135deg, #4E1F61 0%, #9E68A6 100%)",
+            "fallback_gradient": "linear-gradient(135deg, #24114A 0%, #6A49A8 100%)",
             "kicker": "Ethnic Elegance",
             "title": "Women",
             "subcategories": "Sarees, Kurti Sets, Co-ord Sets, Women's Ethnic",
@@ -78,7 +78,7 @@
         "cat_men": {
           "type": "category",
           "settings": {
-            "fallback_gradient": "linear-gradient(135deg, #2D1039 0%, #6B3680 100%)",
+            "fallback_gradient": "linear-gradient(135deg, #1B0C38 0%, #4E2C8E 100%)",
             "kicker": "Royal Tradition",
             "title": "Men",
             "subcategories": "Kurta, Modi Jackets, Bottom Wear, Top Wear",
@@ -88,7 +88,7 @@
         "cat_home": {
           "type": "category",
           "settings": {
-            "fallback_gradient": "linear-gradient(135deg, #6B2D82 0%, #C89EC4 100%)",
+            "fallback_gradient": "linear-gradient(135deg, #3B1E73 0%, #9E85D4 100%)",
             "kicker": "Pastel Comfort",
             "title": "Home & Living",
             "subcategories": "Blankets & Comforters, Bed Sheets, Door Mats & Runners",
@@ -105,7 +105,7 @@
         "eyebrow": "Curated Departments",
         "heading": "Shop by Category",
         "subtitle": "Explore our three signature worlds (Women, Men, and Home & Living), crafted with DRSHN's signature grace.",
-        "bg_color": "#F8F6FD",
+        "bg_color": "#FAF8FE",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -182,7 +182,7 @@
         "eyebrow": "Dressed for Every Moment",
         "heading": "Shop by Occasion",
         "subtitle": "Inspired edits curated for weddings, festivities, everyday elegance, and serene pastel homes.",
-        "bg_color": "#EFEAF9",
+        "bg_color": "#F1ECFA",
         "padding_top": 60,
         "padding_bottom": 64
       }
@@ -198,7 +198,7 @@
             "text": "Airy lavender, blush rose & soft lilac silhouettes crafted for daytime celebrations.",
             "button_label": "Shop Pastels",
             "button_link": "/collections/co-ord-sets",
-            "fallback_gradient": "linear-gradient(135deg, #6B2D82 0%, #C89EC4 100%)"
+            "fallback_gradient": "linear-gradient(135deg, #4E2C8E 0%, #A993DC 100%)"
           }
         },
         "spot_purple": {
@@ -209,7 +209,7 @@
             "text": "Rich plum sarees, embroidered kurtas & structured Modi jackets made for evening glamour.",
             "button_label": "Explore Royal Edit",
             "button_link": "/collections/sarees",
-            "fallback_gradient": "linear-gradient(135deg, #2D1039 0%, #6B2D82 100%)"
+            "fallback_gradient": "linear-gradient(135deg, #1B0C38 0%, #5E35A3 100%)"
           }
         }
       },
@@ -218,7 +218,7 @@
         "spot_purple"
       ],
       "settings": {
-        "bg_color": "#F8F6FD",
+        "bg_color": "#FAF8FE",
         "padding_top": 56,
         "padding_bottom": 56
       }
@@ -314,7 +314,7 @@
           "type": "reel",
           "settings": {
             "caption": "Royal Purple Saree Drape",
-            "fallback_gradient": "linear-gradient(160deg, #3E154F 0%, #6B2D82 55%, #C89EC4 100%)",
+            "fallback_gradient": "linear-gradient(160deg, #1B0C38 0%, #3B1E73 55%, #8E6FD1 100%)",
             "reel_url": "https://www.instagram.com/darshantextile_market/reels/"
           }
         },
@@ -322,7 +322,7 @@
           "type": "reel",
           "settings": {
             "caption": "Festive Kurti & Co-ord Sets",
-            "fallback_gradient": "linear-gradient(160deg, #4E1F61 0%, #8E569E 55%, #E8C5D8 100%)",
+            "fallback_gradient": "linear-gradient(160deg, #2C1658 0%, #5E35A3 55%, #B8A3E3 100%)",
             "reel_url": "https://www.instagram.com/darshantextile_market/reels/"
           }
         },
@@ -330,7 +330,7 @@
           "type": "reel",
           "settings": {
             "caption": "Men's Kurta & Modi Jackets",
-            "fallback_gradient": "linear-gradient(160deg, #2A0F36 0%, #58286B 55%, #9B74A8 100%)",
+            "fallback_gradient": "linear-gradient(160deg, #14092B 0%, #2C1658 55%, #6A49A8 100%)",
             "reel_url": "https://www.instagram.com/darshantextile_market/reels/"
           }
         },
@@ -338,7 +338,7 @@
           "type": "reel",
           "settings": {
             "caption": "Luxe Bed Sheets & Comforters",
-            "fallback_gradient": "linear-gradient(160deg, #5C2970 0%, #9E68A6 55%, #F2D9E6 100%)",
+            "fallback_gradient": "linear-gradient(160deg, #3B1E73 0%, #7E57C2 55%, #DDD3F3 100%)",
             "reel_url": "https://www.instagram.com/darshantextile_market/reels/"
           }
         }
@@ -355,7 +355,7 @@
         "subtitle": "Tap any reel to watch our latest ethnic wear drapes, styling looks, and home collections directly on Instagram.",
         "instagram_profile_url": "https://www.instagram.com/darshantextile_market",
         "cta_label": "Follow @darshantextile_market",
-        "bg_color": "#F8F6FD",
+        "bg_color": "#FAF8FE",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -403,7 +403,7 @@
         "policy_4"
       ],
       "settings": {
-        "bg_color": "#EFEAF9",
+        "bg_color": "#F1ECFA",
         "padding_top": 52,
         "padding_bottom": 60
       }

@@ -1,7 +1,7 @@
 {%- style -%}
   #drshn-cats-{{ section.id }} {
     padding: {{ section.settings.padding_top }}px 2.4rem {{ section.settings.padding_bottom }}px;
-    background: linear-gradient(180deg, {{ section.settings.bg_color }} 0%, {{ section.settings.bg_color }} calc(100% - 8rem), #F8ECF2 100%);
+    background: linear-gradient(180deg var(--in-oklab), var(--drshn-ivory) 0%, var(--drshn-ivory) calc(100% - 9rem), var(--drshn-pastel-blush) 100%);
   }
 
   #drshn-cats-{{ section.id }} .drshn-cats__inner {
@@ -11,31 +11,34 @@
 
   #drshn-cats-{{ section.id }} .drshn-cats__header {
     text-align: center;
-    margin-bottom: 4.2rem;
+    margin-bottom: 4.4rem;
   }
 
   #drshn-cats-{{ section.id }} .drshn-cats__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2.4rem;
+    gap: 2.6rem;
   }
 
   #drshn-cats-{{ section.id }} .drshn-cat-card {
-    background: #FFFFFF;
-    border-radius: 14px;
+    background: var(--drshn-surface);
+    border-radius: 16px;
     overflow: hidden;
-    border: 1px solid rgba(78, 31, 97, 0.1);
-    box-shadow: 0 10px 30px rgba(62, 21, 79, 0.06);
+    border: 1px solid var(--drshn-border);
+    box-shadow: var(--drshn-shadow-sm);
     display: flex;
     flex-direction: column;
-    transform: scale(1);
-    transition: transform 200ms ease, box-shadow 200ms ease;
+    transform: translateY(0);
+    transition:
+      transform 420ms var(--drshn-ease),
+      box-shadow 420ms var(--drshn-ease),
+      border-color 320ms ease;
   }
 
   #drshn-cats-{{ section.id }} .drshn-cat-card:hover {
-    transform: scale(1.05);
-    transition: transform 300ms ease, box-shadow 250ms ease;
-    box-shadow: 0 16px 36px rgba(62, 21, 79, 0.14);
+    transform: translateY(-5px);
+    border-color: var(--drshn-border-gold);
+    box-shadow: var(--drshn-shadow-lg);
   }
 
   #drshn-cats-{{ section.id }} .drshn-cat-card__media {
@@ -44,7 +47,7 @@
     overflow: hidden;
     display: flex;
     align-items: flex-end;
-    padding: 2.2rem;
+    padding: 2.4rem;
     text-decoration: none;
   }
 
@@ -54,50 +57,51 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.45s ease;
+    transition: transform 760ms var(--drshn-ease);
   }
 
   #drshn-cats-{{ section.id }} .drshn-cat-card:hover .drshn-cat-card__img {
-    transform: scale(1.05);
+    transform: scale(1.06);
   }
 
   #drshn-cats-{{ section.id }} .drshn-cat-card__scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(44, 15, 58, 0.06) 20%, rgba(44, 15, 58, 0.78) 100%);
+    background: linear-gradient(180deg, rgba(22, 10, 46, 0.04) 22%, rgba(22, 10, 46, 0.78) 100%);
     z-index: 1;
+    transition: opacity 360ms ease;
   }
 
   #drshn-cats-{{ section.id }} .drshn-cat-card__title-wrap {
     position: relative;
     z-index: 2;
-    color: #FFFFFF;
+    color: #FAF8FE;
   }
 
   #drshn-cats-{{ section.id }} .drshn-cat-card__kicker {
-    font-size: 1.1rem;
-    letter-spacing: 0.2em;
+    font-size: 1.08rem;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #F3DCE8;
+    color: var(--drshn-gold-sheen);
     font-weight: 600;
     display: block;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.45rem;
   }
 
   #drshn-cats-{{ section.id }} .drshn-cat-card__title {
     font-family: var(--font-heading-family);
-    font-size: 2.8rem;
-    line-height: 1.24;
-    padding-bottom: 0.12em;
+    font-size: 2.9rem;
+    line-height: 1.22;
+    padding-bottom: 0.1em;
     margin: 0;
     font-weight: 500;
   }
 
   #drshn-cats-{{ section.id }} .drshn-cat-card__body {
-    padding: 2.2rem;
+    padding: 2.3rem;
     display: flex;
     flex-direction: column;
-    gap: 1.6rem;
+    gap: 1.7rem;
     flex: 1;
   }
 
@@ -110,44 +114,58 @@
   #drshn-cats-{{ section.id }} .drshn-cat-chip {
     display: inline-flex;
     align-items: center;
-    padding: 0.45rem 1.1rem;
-    border-radius: 99px;
-    background-color: #F3EBF8;
-    color: #4E1F61;
-    font-size: 1.38rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 9999px;
+    background-color: var(--drshn-pastel-lavender);
+    color: var(--drshn-purple-dark);
+    font-size: 1.32rem;
     line-height: 1.2;
     font-weight: 500;
     text-decoration: none;
-    border: 1px solid rgba(78, 31, 97, 0.12);
-    transform: scale(1);
-    transition: transform 200ms ease, background-color 200ms ease, color 200ms ease;
+    border: 1px solid rgba(59, 30, 115, 0.12);
+    transition:
+      background-color 240ms ease,
+      color 240ms ease,
+      border-color 240ms ease,
+      transform 260ms var(--drshn-ease);
   }
 
   #drshn-cats-{{ section.id }} .drshn-cat-chip:hover {
-    background-color: #371346;
-    color: #FFFFFF;
-    transform: scale(1.05);
-    transition: transform 300ms ease, background-color 220ms ease, color 220ms ease;
+    background-color: var(--drshn-purple);
+    border-color: rgba(230, 199, 126, 0.45);
+    color: var(--drshn-gold-sheen);
+    transform: translateY(-1px);
   }
 
   #drshn-cats-{{ section.id }} .drshn-cat-card__link {
     margin-top: auto;
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    font-size: 1.25rem;
+    gap: 0.65rem;
+    font-size: 1.22rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #4E1F61;
+    color: var(--drshn-purple);
     text-decoration: none;
-    border-bottom: 1px solid rgba(78, 31, 97, 0.3);
-    padding-bottom: 0.3rem;
+    border-bottom: 1px solid rgba(185, 141, 67, 0.45);
+    padding-bottom: 0.35rem;
     align-self: flex-start;
+    transition: color 220ms ease, border-color 220ms ease;
+  }
+
+  #drshn-cats-{{ section.id }} .drshn-cat-card__link span {
+    display: inline-block;
+    transition: transform 280ms var(--drshn-ease);
   }
 
   #drshn-cats-{{ section.id }} .drshn-cat-card__link:hover {
-    border-bottom-color: #4E1F61;
+    color: var(--drshn-purple-deep);
+    border-bottom-color: var(--drshn-gold);
+  }
+
+  #drshn-cats-{{ section.id }} .drshn-cat-card__link:hover span {
+    transform: translateX(4px);
   }
 
   @media screen and (max-width: 989px) {
@@ -178,7 +196,7 @@
           <a
             href="{{ block.settings.link | default: routes.collections_url }}"
             class="drshn-cat-card__media"
-            style="background: {{ block.settings.fallback_gradient | default: 'linear-gradient(135deg, #4E1F61 0%, #9E73A8 100%)' }};"
+            style="background: {{ block.settings.fallback_gradient | default: 'linear-gradient(135deg, #24114A 0%, #6A49A8 100%)' }};"
           >
             {%- if block.settings.image != blank -%}
               {{
@@ -260,7 +278,7 @@
       "type": "color",
       "id": "bg_color",
       "label": "Background color",
-      "default": "#FCF9FE"
+      "default": "#FAF8FE"
     },
     {
       "type": "range",
@@ -298,7 +316,7 @@
           "type": "text",
           "id": "fallback_gradient",
           "label": "Fallback gradient",
-          "default": "linear-gradient(135deg, #4E1F61 0%, #8A5499 100%)"
+          "default": "linear-gradient(135deg, #24114A 0%, #6A49A8 100%)"
         },
         {
           "type": "text",
@@ -336,7 +354,7 @@
             "kicker": "Ethnic Elegance",
             "title": "Women",
             "subcategories": "Sarees, Kurti Sets, Co-ord Sets, Women's Ethnic",
-            "fallback_gradient": "linear-gradient(135deg, #4E1F61 0%, #9E68A6 100%)"
+            "fallback_gradient": "linear-gradient(135deg, #24114A 0%, #6A49A8 100%)"
           }
         },
         {
@@ -354,7 +372,7 @@
             "kicker": "Soft Pastel Living",
             "title": "Home & Living",
             "subcategories": "Blankets & Comforters, Bed Sheets, Door Mats & Runners",
-            "fallback_gradient": "linear-gradient(135deg, #6B2D82 0%, #C89EC4 100%)"
+            "fallback_gradient": "linear-gradient(135deg, #3B1E73 0%, #9E85D4 100%)"
           }
         }
       ]

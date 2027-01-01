@@ -1,0 +1,93 @@
+{
+  "sections": {
+    "hero": {
+      "type": "drshn-collection-hero",
+      "blocks": {
+        "tab_all": {
+          "type": "tab",
+          "settings": { "label": "All Women", "link": "/collections/women" }
+        },
+        "tab_sarees": {
+          "type": "tab",
+          "settings": { "label": "Sarees", "link": "/collections/sarees" }
+        },
+        "tab_kurtis": {
+          "type": "tab",
+          "settings": { "label": "Kurti Sets", "link": "/collections/kurti-sets" }
+        },
+        "tab_coords": {
+          "type": "tab",
+          "settings": { "label": "Co-ord Sets", "link": "/collections/co-ord-sets" }
+        },
+        "tab_ethnic": {
+          "type": "tab",
+          "settings": { "label": "Women's Ethnic", "link": "/collections/womens-ethnic" }
+        }
+      },
+      "block_order": ["tab_all", "tab_sarees", "tab_kurtis", "tab_coords", "tab_ethnic"],
+      "settings": {
+        "gradient": "linear-gradient(125deg, #1B0C38 0%, #3B1E73 55%, #7E57C2 100%)",
+        "eyebrow": "Women",
+        "heading": "Women's Ethnic Edit",
+        "subtitle": "Grace woven in royal indigo, soft pastel lavender, and champagne gold — curated Sarees, Kurti Sets, Co-ord Sets & timeless ethnic silhouettes.",
+        "alignment": "left",
+        "padding_top": 76,
+        "padding_bottom": 64
+      }
+    },
+    "marquee": {
+      "type": "drshn-editorial-marquee",
+      "settings": {
+        "text": "Signature Sarees | Festive Kurti Sets | Modern Co-ord Sets | Handpicked at Sangamner Flagship | Prepaid via Razorpay | No Returns & Exchanges",
+        "speed": 34
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 16,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "columns_mobile": "2",
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
+    },
+    "story": {
+      "type": "drshn-editorial-banner",
+      "settings": {
+        "gradient": "linear-gradient(135deg, #24114A 0%, #6A49A8 100%)",
+        "flip": false,
+        "eyebrow": "Personal Styling",
+        "heading": "Find Your Perfect Drape",
+        "text": "Unsure about fabric fall, blouse pairing, or sizing? Message our Sangamner stylists directly on WhatsApp for one-on-one guidance before placing your prepaid order.",
+        "highlights": "Curated festive & wedding colourways | Honest fabric & sizing guidance | Direct assistance from our flagship team",
+        "button_label": "Chat on WhatsApp",
+        "button_link": "https://wa.me/918390005001?text=Hi%20DRSHN%2C%20I%20would%20like%20help%20styling%20a%20Women%27s%20outfit.",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "policies": {
+      "type": "drshn-policy-strip",
+      "blocks": {
+        "p1": { "type": "item", "settings": { "icon": "prepaid", "title": "Prepaid Orders Only", "text": "Cash on Delivery (COD) is not available. All orders are prepaid." } },
+        "p2": { "type": "item", "settings": { "icon": "shield", "title": "Secure Razorpay Payments", "text": "Pay safely with UPI, cards, and netbanking via Razorpay." } },
+        "p3": { "type": "item", "settings": { "icon": "policy", "title": "No Returns & Exchange", "text": "All sales are final. Please review details and sizing before ordering." } },
+        "p4": { "type": "item", "settings": { "icon": "store", "title": "Sangamner Flagship", "text": "Vidhyanagar, opp. IDBI & IDFC Bank · Call 8390005001." } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4"],
+      "settings": { "bg_color": "#F1ECFA", "padding_top": 48, "padding_bottom": 60 }
+    }
+  },
+  "order": ["hero", "marquee", "product-grid", "story", "policies"]
+}

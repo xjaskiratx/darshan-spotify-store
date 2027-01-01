@@ -1,0 +1,130 @@
+{
+  "sections": {
+    "hero": {
+      "type": "drshn-collection-hero",
+      "blocks": {
+        "tab_all": {
+          "type": "tab",
+          "settings": { "label": "All Products", "link": "/collections/all" }
+        },
+        "tab_women": {
+          "type": "tab",
+          "settings": { "label": "Women", "link": "/collections/women" }
+        },
+        "tab_men": {
+          "type": "tab",
+          "settings": { "label": "Men", "link": "/collections/men" }
+        },
+        "tab_home": {
+          "type": "tab",
+          "settings": { "label": "Home & Living", "link": "/collections/home-and-living" }
+        }
+      },
+      "block_order": ["tab_all", "tab_women", "tab_men", "tab_home"],
+      "settings": {
+        "gradient": "linear-gradient(125deg, #1B0C38 0%, #4E2C8E 55%, #8E6FD1 100%)",
+        "eyebrow": "Seasonal Privileges",
+        "heading": "Curated Deals & Offers",
+        "subtitle": "Limited-time festive highlights across Women, Men, and Home & Living — handpicked pieces before they sell out.",
+        "alignment": "center",
+        "padding_top": 76,
+        "padding_bottom": 64
+      }
+    },
+    "marquee": {
+      "type": "drshn-editorial-marquee",
+      "settings": {
+        "text": "Deal of the Week | Limited Stock Festive Picks | Up to 37% Off Selected Styles | Prepaid Orders Only via Razorpay | No Returns & Exchanges",
+        "speed": 30
+      }
+    },
+    "deal": {
+      "type": "drshn-deal-of-week",
+      "settings": {
+        "eyebrow": "Limited Time Offer",
+        "section_heading": "Deal of the Week",
+        "badge": "Deal of the Week",
+        "heading": "Festive Saree & Kurti Spotlight",
+        "description": "Our most-loved seasonal pick in regal indigo and soft pastel accents. Grab it before this week's offer ends.",
+        "price_text": "₹2,499",
+        "compare_price_text": "₹3,999",
+        "save_text": "Save 37%",
+        "end_date": "2027-01-10T23:59:59",
+        "button_label": "Claim This Deal",
+        "button_link": "/collections/all",
+        "policy_note": "Prepaid orders only via Razorpay · No returns or exchanges.",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "spotlight": {
+      "type": "drshn-trend-spotlight",
+      "blocks": {
+        "spot_pastel": {
+          "type": "spotlight",
+          "settings": {
+            "tag": "Trend Story",
+            "title": "Pastel Elegance Edit",
+            "text": "Airy lavender & soft lilac silhouettes crafted for daytime celebrations.",
+            "button_label": "Shop Pastels",
+            "button_link": "/collections/co-ord-sets",
+            "fallback_gradient": "linear-gradient(135deg, #4E2C8E 0%, #A993DC 100%)"
+          }
+        },
+        "spot_royal": {
+          "type": "spotlight",
+          "settings": {
+            "tag": "Signature Hues",
+            "title": "Royal Indigo Festive",
+            "text": "Rich sarees, embroidered kurtas & structured Modi jackets for evening glamour.",
+            "button_label": "Explore Royal Edit",
+            "button_link": "/collections/sarees",
+            "fallback_gradient": "linear-gradient(135deg, #1B0C38 0%, #5E35A3 100%)"
+          }
+        }
+      },
+      "block_order": ["spot_pastel", "spot_royal"],
+      "settings": { "bg_color": "#FAF8FE", "padding_top": 56, "padding_bottom": 56 }
+    },
+    "featured_deals": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Shop All Featured Picks",
+        "heading_size": "h1",
+        "description": "<p>Explore every current highlight across our store</p>",
+        "show_description": true,
+        "description_style": "body",
+        "collection": "all",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-2",
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "outline",
+        "enable_desktop_slider": true,
+        "swipe_on_mobile": true,
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "policies": {
+      "type": "drshn-policy-strip",
+      "blocks": {
+        "p1": { "type": "item", "settings": { "icon": "prepaid", "title": "Prepaid Orders Only", "text": "Cash on Delivery (COD) is not available. All orders are prepaid." } },
+        "p2": { "type": "item", "settings": { "icon": "shield", "title": "Secure Razorpay Payments", "text": "Pay safely with UPI, cards, and netbanking via Razorpay." } },
+        "p3": { "type": "item", "settings": { "icon": "policy", "title": "No Returns & Exchange", "text": "All sales are final. Please check product details before ordering." } },
+        "p4": { "type": "item", "settings": { "icon": "store", "title": "Sangamner Flagship", "text": "Vidhyanagar, opp. IDBI & IDFC Bank · Call 8390005001." } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4"],
+      "settings": { "bg_color": "#F1ECFA", "padding_top": 48, "padding_bottom": 60 }
+    }
+  },
+  "order": ["hero", "marquee", "deal", "spotlight", "featured_deals", "policies"]
+}

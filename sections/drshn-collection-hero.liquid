@@ -1,0 +1,309 @@
+{%- style -%}
+  #drshn-col-hero-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+    background: {{ section.settings.gradient | default: 'linear-gradient(125deg, #1B0C38 0%, #3B1E73 58%, #6A49A8 100%)' }};
+    color: #FAF8FE;
+    padding: {{ section.settings.padding_top }}px 2.4rem {{ section.settings.padding_bottom }}px;
+  }
+
+  #drshn-col-hero-{{ section.id }} .drshn-ch__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0.42;
+    transform: scale(1.05);
+    transition: transform 8s ease-out;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #drshn-col-hero-{{ section.id }} .drshn-ch__bg {
+      animation: drshn-ch-kenburns 14s var(--drshn-ease) forwards;
+    }
+  }
+
+  @keyframes drshn-ch-kenburns {
+    from { transform: scale(1.07); }
+    to { transform: scale(1); }
+  }
+
+  #drshn-col-hero-{{ section.id }} .drshn-ch__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(22, 10, 46, 0.9) 0%, rgba(36, 17, 74, 0.65) 55%, rgba(59, 30, 115, 0.35) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  #drshn-col-hero-{{ section.id }} .drshn-ch__glow {
+    position: absolute;
+    right: -8%;
+    top: -30%;
+    width: 48rem;
+    height: 48rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(230, 199, 126, 0.22) 0%, rgba(126, 87, 194, 0.14) 48%, transparent 72%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  #drshn-col-hero-{{ section.id }} .drshn-ch__inner {
+    position: relative;
+    z-index: 2;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    {% if section.settings.alignment == 'center' %}
+      text-align: center;
+    {% endif %}
+  }
+
+  #drshn-col-hero-{{ section.id }} .drshn-ch__breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.15rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245, 231, 193, 0.78);
+    margin-bottom: 1.6rem;
+  }
+
+  #drshn-col-hero-{{ section.id }} .drshn-ch__breadcrumb a {
+    color: var(--drshn-gold-sheen);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(230, 199, 126, 0.35);
+    padding-bottom: 0.1rem;
+  }
+
+  #drshn-col-hero-{{ section.id }} .drshn-ch__heading {
+    font-family: var(--font-heading-family);
+    font-size: clamp(3.4rem, 5.4vw, 5.4rem);
+    line-height: 1.18;
+    margin: 0 0 1.4rem;
+    font-weight: 500;
+  }
+
+  #drshn-col-hero-{{ section.id }} .drshn-ch__subtitle {
+    font-size: clamp(1.5rem, 1.7vw, 1.78rem);
+    line-height: 1.65;
+    color: rgba(250, 248, 254, 0.9);
+    max-width: 60rem;
+    margin: {% if section.settings.alignment == 'center' %}0 auto{% else %}0{% endif %} 0;
+  }
+
+  #drshn-col-hero-{{ section.id }} .drshn-ch__rule {
+    width: 7rem;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--drshn-gold-bright), transparent);
+    margin: 2rem {% if section.settings.alignment == 'center' %}auto{% else %}0{% endif %} 0;
+  }
+
+  #drshn-col-hero-{{ section.id }} .drshn-ch__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 2.8rem;
+    {% if section.settings.alignment == 'center' %}
+      justify-content: center;
+    {% endif %}
+  }
+
+  #drshn-col-hero-{{ section.id }} .drshn-ch__tab {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1.8rem;
+    border-radius: 9999px;
+    background: rgba(245, 231, 193, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(230, 199, 126, 0.38);
+    color: #FAF8FE;
+    font-size: 1.24rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 260ms ease,
+      color 260ms ease,
+      border-color 260ms ease,
+      transform 280ms var(--drshn-ease);
+  }
+
+  #drshn-col-hero-{{ section.id }} .drshn-ch__tab:hover,
+  #drshn-col-hero-{{ section.id }} .drshn-ch__tab.is-active {
+    background: var(--drshn-gold-bright);
+    border-color: var(--drshn-gold-sheen);
+    color: var(--drshn-purple-deep);
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #drshn-col-hero-{{ section.id }} .drshn-ch__breadcrumb,
+    #drshn-col-hero-{{ section.id }} .drshn-ch__heading,
+    #drshn-col-hero-{{ section.id }} .drshn-ch__subtitle,
+    #drshn-col-hero-{{ section.id }} .drshn-ch__tabs {
+      animation: drshn-ch-rise 680ms var(--drshn-ease) both;
+    }
+    #drshn-col-hero-{{ section.id }} .drshn-ch__heading { animation-delay: 80ms; }
+    #drshn-col-hero-{{ section.id }} .drshn-ch__subtitle { animation-delay: 160ms; }
+    #drshn-col-hero-{{ section.id }} .drshn-ch__tabs { animation-delay: 240ms; }
+  }
+
+  @keyframes drshn-ch-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #drshn-col-hero-{{ section.id }} {
+      padding: 4.8rem 2rem 4.2rem;
+    }
+  }
+{%- endstyle -%}
+
+<section id="drshn-col-hero-{{ section.id }}">
+  {%- if section.settings.image != blank -%}
+    {{
+      section.settings.image
+      | image_url: width: 1800
+      | image_tag: class: 'drshn-ch__bg', loading: 'eager', alt: section.settings.heading
+    }}
+  {%- endif -%}
+  <div class="drshn-ch__scrim" aria-hidden="true"></div>
+  <div class="drshn-ch__glow" aria-hidden="true"></div>
+
+  <div class="drshn-ch__inner">
+    <nav class="drshn-ch__breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span aria-hidden="true">&middot;</span>
+      <span>{{ section.settings.eyebrow | default: section.settings.heading | escape }}</span>
+    </nav>
+
+    <h1 class="drshn-ch__heading drshn-gold-heading--light">
+      {{ section.settings.heading | escape }}
+    </h1>
+
+    {%- if section.settings.subtitle != blank -%}
+      <p class="drshn-ch__subtitle">{{ section.settings.subtitle | escape }}</p>
+    {%- endif -%}
+
+    <div class="drshn-ch__rule" aria-hidden="true"></div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="drshn-ch__tabs" role="navigation" aria-label="Subcategories">
+        {%- for block in section.blocks -%}
+          {%- assign tab_url = block.settings.link | default: '#' -%}
+          <a
+            href="{{ tab_url }}"
+            class="drshn-ch__tab{% if request.path == tab_url %} is-active{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            {{ block.settings.label | escape }}
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "DRSHN Editorial Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image (optional)"
+    },
+    {
+      "type": "text",
+      "id": "gradient",
+      "label": "Background gradient",
+      "default": "linear-gradient(125deg, #1B0C38 0%, #3B1E73 58%, #6A49A8 100%)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Breadcrumb / Eyebrow",
+      "default": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Curated Edit"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Editorial subtitle",
+      "default": "Timeless craftsmanship dressed in royal indigo-amethyst, soft pastels, and champagne gold."
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 40,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 36,
+      "max": 112,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Subcategory pill",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "All"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DRSHN Editorial Hero"
+    }
+  ]
+}
+{% endschema %}

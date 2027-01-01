@@ -1,0 +1,336 @@
+{%- style -%}
+  #drshn-contact-{{ section.id }} {
+    padding: 6.4rem 2.4rem 7.2rem;
+    background: linear-gradient(180deg var(--in-oklab), var(--drshn-ivory) 0%, var(--drshn-pastel-lavender) 100%);
+  }
+
+  #drshn-contact-{{ section.id }} .drshn-ct__inner {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 4.8rem;
+    align-items: start;
+  }
+
+  #drshn-contact-{{ section.id }} .drshn-ct__cards {
+    display: grid;
+    gap: 1.8rem;
+  }
+
+  #drshn-contact-{{ section.id }} .drshn-ct__card {
+    display: flex;
+    gap: 1.6rem;
+    align-items: flex-start;
+    padding: 2.2rem 2.4rem;
+    border-radius: 16px;
+    background: var(--drshn-surface);
+    border: 1px solid var(--drshn-border);
+    box-shadow: var(--drshn-shadow-sm);
+    text-decoration: none;
+    color: var(--drshn-ink);
+    transition:
+      transform 340ms var(--drshn-ease),
+      border-color 280ms ease,
+      box-shadow 340ms var(--drshn-ease);
+  }
+
+  #drshn-contact-{{ section.id }} a.drshn-ct__card:hover {
+    transform: translateY(-3px);
+    border-color: var(--drshn-border-gold);
+    box-shadow: var(--drshn-shadow-md);
+  }
+
+  #drshn-contact-{{ section.id }} .drshn-ct__icon {
+    flex-shrink: 0;
+    width: 4.8rem;
+    height: 4.8rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--drshn-pastel-lavender), var(--drshn-pastel-rose));
+    border: 1px solid var(--drshn-border-gold);
+    color: var(--drshn-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #drshn-contact-{{ section.id }} .drshn-ct__card-label {
+    display: block;
+    font-size: 1.1rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--drshn-gold-deep);
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
+  #drshn-contact-{{ section.id }} .drshn-ct__card-value {
+    display: block;
+    font-family: var(--font-heading-family);
+    font-size: 2rem;
+    color: var(--drshn-purple-dark);
+    line-height: 1.3;
+    margin: 0 0 0.3rem;
+  }
+
+  #drshn-contact-{{ section.id }} .drshn-ct__card-note {
+    font-size: 1.32rem;
+    color: var(--drshn-muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Luxury Glass Form Card */
+  #drshn-contact-{{ section.id }} .drshn-ct__form-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--drshn-border-gold);
+    border-radius: 20px;
+    padding: 4rem;
+    box-shadow: var(--drshn-shadow-md);
+  }
+
+  #drshn-contact-{{ section.id }} .drshn-ct__form-title {
+    font-family: var(--font-heading-family);
+    font-size: 2.8rem;
+    margin: 0 0 0.8rem;
+    font-weight: 500;
+  }
+
+  #drshn-contact-{{ section.id }} .drshn-ct__form-sub {
+    font-size: 1.45rem;
+    color: var(--drshn-muted);
+    margin: 0 0 2.6rem;
+    line-height: 1.6;
+  }
+
+  #drshn-contact-{{ section.id }} .drshn-ct__field {
+    margin-bottom: 1.8rem;
+  }
+
+  #drshn-contact-{{ section.id }} .drshn-ct__label {
+    display: block;
+    font-size: 1.18rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--drshn-purple-dark);
+    margin-bottom: 0.65rem;
+  }
+
+  #drshn-contact-{{ section.id }} .drshn-ct__input,
+  #drshn-contact-{{ section.id }} .drshn-ct__textarea {
+    width: 100%;
+    padding: 1.25rem 1.6rem;
+    border-radius: 12px;
+    border: 1px solid rgba(59, 30, 115, 0.22);
+    background: var(--drshn-ivory);
+    color: var(--drshn-ink);
+    font-family: var(--font-body-family);
+    font-size: 1.48rem;
+    transition: border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+  }
+
+  #drshn-contact-{{ section.id }} .drshn-ct__input:focus,
+  #drshn-contact-{{ section.id }} .drshn-ct__textarea:focus {
+    outline: none;
+    background: #FFFFFF;
+    border-color: var(--drshn-gold);
+    box-shadow: 0 0 0 3px rgba(185, 141, 67, 0.18);
+  }
+
+  #drshn-contact-{{ section.id }} .drshn-ct__textarea {
+    min-height: 13rem;
+    resize: vertical;
+  }
+
+  #drshn-contact-{{ section.id }} .drshn-ct__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6rem;
+  }
+
+  #drshn-contact-{{ section.id }} .drshn-ct__notice {
+    padding: 1.2rem 1.6rem;
+    border-radius: 12px;
+    background: var(--drshn-pastel-lavender);
+    border: 1px solid var(--drshn-border-gold);
+    color: var(--drshn-purple-dark);
+    font-size: 1.4rem;
+    margin-bottom: 2rem;
+  }
+
+  @media screen and (max-width: 989px) {
+    #drshn-contact-{{ section.id }} .drshn-ct__inner {
+      grid-template-columns: 1fr;
+      gap: 3.2rem;
+    }
+
+    #drshn-contact-{{ section.id }} .drshn-ct__form-card {
+      padding: 2.6rem 2.2rem;
+    }
+  }
+
+  @media screen and (max-width: 599px) {
+    #drshn-contact-{{ section.id }} .drshn-ct__row {
+      grid-template-columns: 1fr;
+    }
+  }
+{%- endstyle -%}
+
+<section id="drshn-contact-{{ section.id }}">
+  <div class="drshn-ct__inner">
+    <div class="drshn-ct__cards">
+      <a href="tel:+91{{ section.settings.phone | escape }}" class="drshn-ct__card drshn-stagger-item">
+        <span class="drshn-ct__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        </span>
+        <div>
+          <span class="drshn-ct__card-label">Call the Store</span>
+          <span class="drshn-ct__card-value">+91 {{ section.settings.phone | escape }}</span>
+          <p class="drshn-ct__card-note">Direct assistance with sizing, fabric details &amp; order support.</p>
+        </div>
+      </a>
+
+      <a
+        href="https://wa.me/91{{ section.settings.phone | escape }}?text=Hi%20DRSHN%2C%20I%20would%20like%20help%20with%20an%20order."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="drshn-ct__card drshn-stagger-item"
+      >
+        <span class="drshn-ct__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </span>
+        <div>
+          <span class="drshn-ct__card-label">WhatsApp Concierge</span>
+          <span class="drshn-ct__card-value">Styling &amp; Quick Support</span>
+          <p class="drshn-ct__card-note">Tap to message our stylists for instant recommendations.</p>
+        </div>
+      </a>
+
+      <a
+        href="{{ section.settings.instagram_url | default: 'https://www.instagram.com/darshantextile_market' }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="drshn-ct__card drshn-stagger-item"
+      >
+        <span class="drshn-ct__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </span>
+        <div>
+          <span class="drshn-ct__card-label">Instagram</span>
+          <span class="drshn-ct__card-value">@darshantextile_market</span>
+          <p class="drshn-ct__card-note">Explore new arrivals, drapes &amp; festive lookbooks.</p>
+        </div>
+      </a>
+
+      <div class="drshn-ct__card drshn-stagger-item">
+        <span class="drshn-ct__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        </span>
+        <div>
+          <span class="drshn-ct__card-label">Flagship Store</span>
+          <span class="drshn-ct__card-value">Darshan Textile Market</span>
+          <p class="drshn-ct__card-note">{{ section.settings.address | escape }}</p>
+        </div>
+      </div>
+
+      <div class="drshn-ct__card drshn-stagger-item">
+        <span class="drshn-ct__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        </span>
+        <div>
+          <span class="drshn-ct__card-label">Order Policy</span>
+          <span class="drshn-ct__card-value">Prepaid Only &middot; Final Sale</span>
+          <p class="drshn-ct__card-note">No COD. Payments via Razorpay. No returns or exchanges — please confirm sizing before placing your order.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="drshn-ct__form-card">
+      <h2 class="drshn-ct__form-title drshn-gold-heading">{{ section.settings.form_heading | escape }}</h2>
+      <p class="drshn-ct__form-sub">{{ section.settings.form_subtext | escape }}</p>
+
+      {%- form 'contact', id: 'DrshnContactForm' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="drshn-ct__notice" role="status">
+            Thank you for reaching out to DRSHN. Our team will respond shortly.
+          </div>
+        {%- elsif form.errors -%}
+          <div class="drshn-ct__notice" role="alert">
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+
+        <div class="drshn-ct__row">
+          <div class="drshn-ct__field">
+            <label class="drshn-ct__label" for="DrshnName">Name</label>
+            <input class="drshn-ct__input" type="text" id="DrshnName" name="contact[name]" autocomplete="name" placeholder="Your full name" required>
+          </div>
+          <div class="drshn-ct__field">
+            <label class="drshn-ct__label" for="DrshnPhone">Phone</label>
+            <input class="drshn-ct__input" type="tel" id="DrshnPhone" name="contact[phone]" autocomplete="tel" placeholder="+91 98XXXXXXXX">
+          </div>
+        </div>
+
+        <div class="drshn-ct__field">
+          <label class="drshn-ct__label" for="DrshnEmail">Email</label>
+          <input class="drshn-ct__input" type="email" id="DrshnEmail" name="contact[email]" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="drshn-ct__field">
+          <label class="drshn-ct__label" for="DrshnBody">Message</label>
+          <textarea class="drshn-ct__textarea" id="DrshnBody" name="contact[body]" placeholder="Ask about sizing, availability, styling, or your order..." required></textarea>
+        </div>
+
+        <button type="submit" class="drshn-btn drshn-btn--primary" style="width:100%;">
+          Send Message
+        </button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "DRSHN Contact Concierge",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone number (10 digits)",
+      "default": "8390005001"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "textarea",
+      "id": "address",
+      "label": "Flagship address",
+      "default": "Janta Raja Marg, Navin Nagar Rd, opp. IDBI and IDFC Bank, Vidhyanagar, Sangamner, Maharashtra 422605"
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "Form heading",
+      "default": "Write to Us"
+    },
+    {
+      "type": "text",
+      "id": "form_subtext",
+      "label": "Form subtext",
+      "default": "Our Sangamner flagship team is happy to help with sizing, festive styling, and prepaid order queries."
+    }
+  ],
+  "presets": [
+    {
+      "name": "DRSHN Contact Concierge"
+    }
+  ]
+}
+{% endschema %}
